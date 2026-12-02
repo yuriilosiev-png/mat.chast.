@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.losiev.matchast"
+    namespace "com.losiev.dohodly"
     compileSdkVersion 36
 
     defaultConfig {
-        applicationId "com.losiev.matchast"
+        applicationId "com.losiev.dohodly"
         minSdkVersion 24
         // Личное приложение без публикации: targetSdk 34, чтобы системные панели не наезжали на экран
         targetSdkVersion 34

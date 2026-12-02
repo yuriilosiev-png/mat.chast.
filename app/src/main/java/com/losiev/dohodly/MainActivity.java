@@ -1,4 +1,4 @@
-package com.losiev.matchast;
+package com.losiev.dohodly;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -24,7 +24,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * mat.chast — оболочка над WebView. Приложение полностью офлайн:
+ * Dohodly — оболочка над WebView. Приложение полностью офлайн:
  *  - index.html лежит внутри APK и отдаётся через WebViewAssetLoader (https://appassets.androidplatform.net/assets/…);
  *  - в манифесте нет разрешения INTERNET, любая навигация наружу блокируется;
  *  - данные лежат в localStorage WebView (память телефона) и попадают в автокопию Android;

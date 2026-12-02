@@ -81,7 +81,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: mat-chast-APK
+          name: dohodly-APK
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
@@ -91,8 +91,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/mat-chast.apk"
+          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/dohodly.apk"
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest "$RUNNER_TEMP/mat-chast.apk" \
-            --target "$GITHUB_SHA" --title "mat.chast APK" \
-            --notes "Сборка из коммита ${GITHUB_SHA::7}. Скачайте mat-chast.apk и установите; новая версия ставится поверх старой, данные сохраняются."
+          gh release create latest "$RUNNER_TEMP/dohodly.apk" \
+            --target "$GITHUB_SHA" --title "Dohodly APK" \
+            --notes "Сборка из коммита ${GITHUB_SHA::7}. Скачайте dohodly.apk и установите; новая версия ставится поверх старой, данные сохраняются."

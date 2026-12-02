@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050b24">
-<title>mat.chast</title>
+<title>Dohodly: Income &amp; Budget</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -143,7 +143,7 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
 .hrs{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 10px;border-radius:16px;background:rgba(30,45,130,.4);border:1px solid rgba(110,150,255,.4);font-size:14px;color:#c2cdf5;flex-wrap:nowrap}
 .hrs.skip{opacity:.5}
 .hrs input::-webkit-calendar-picker-indicator,.tmrow input::-webkit-calendar-picker-indicator{display:none}
-.hrs input{width:78px;height:36px;border-radius:11px;padding:0 6px;background:rgba(10,20,70,.6);border:1.5px solid rgba(120,160,255,.6);font-weight:800;font-size:16px;text-align:center;outline:none;color:#fff;min-width:0;padding:0}
+.hrs input{width:70px;font-size:16px;height:36px;border-radius:11px;padding:0 6px;background:rgba(10,20,70,.6);border:1.5px solid rgba(120,160,255,.6);font-weight:800;font-size:16px;text-align:center;outline:none;color:#fff;min-width:0;padding:0}
 .hrs b{margin-left:auto;color:#6dff86;font-size:16px;white-space:nowrap}
 .hrs button{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,61,110,.6);color:#ff4d82;font-weight:800;font-size:13px;flex:none}
 .hrs .ico{width:22px;height:22px;color:#7fd0ff}
@@ -152,7 +152,7 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
 .tgl.on{background:rgba(30,200,130,.45);border-color:#35f0a0;box-shadow:0 0 12px rgba(53,240,160,.6)}
 .tgl.on::after{left:26px;background:#fff}
 .tmrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:#c7d2fa}
-.tmrow input{width:100px;height:42px;border-radius:14px;padding:0 8px;background:rgba(30,45,130,.6);border:1.5px solid rgba(120,160,255,.55);font-size:18px;font-weight:800;text-align:center;outline:none;color:#fff}
+.tmrow input{width:90px;font-size:18px;height:42px;border-radius:14px;padding:0 8px;background:rgba(30,45,130,.6);border:1.5px solid rgba(120,160,255,.55);font-size:18px;font-weight:800;text-align:center;outline:none;color:#fff}
 .hseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
 .hseg button{height:38px;border-radius:13px;font-weight:800;font-size:14px;color:#b7c4ee;background:rgba(255,255,255,.05);border:1px solid rgba(120,150,255,.25)}
 .hseg button.on{color:#fff;background:rgba(30,90,255,.45);border:1.5px solid #3aa6ff;box-shadow:0 0 12px rgba(50,150,255,.6)}
@@ -233,122 +233,153 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
 
 <section id="scr-input" class="scr">
   <div class="hdr" style="min-height:118px">
-    <h1><span>Распределение</span><br><span class="g2">дохода</span></h1>
+    <h1><span data-i18n="title1"></span><br><span class="g2" data-i18n="title2"></span></h1>
     <img class="art" src="img/bag.png" alt="" style="right:-12px;top:-4px;width:172px">
   </div>
   <div class="card" id="totCard">
     <div class="tot-top">
       <label class="pill date"><img src="img/cal_blue.png" alt=""><span id="dateTxt"></span><svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><input id="date" type="date"></label>
-      <label class="pill curp"><img src="img/coins_pill.png" alt=""><span id="curPill"></span><svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="curSel2" aria-label="Валюта"></select></label>
+      <label class="pill curp"><img src="img/coins_pill.png" alt=""><span id="curPill"></span><svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="curSel2" aria-label="Currency"></select></label>
     </div>
     <div class="tot-main">
-      <div><input id="total" class="total-in" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><div class="tot-lbl"><b id="curLbl"></b>Общий доход</div></div>
+      <div><input id="total" class="total-in" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><div class="tot-lbl"><b id="curLbl"></b><span data-i18n="total"></span></div></div>
       <div class="div"></div>
-      <div class="ready"><img src="img/chart_green.png" alt=""><span>Готов к<br>распределению</span></div>
+      <div class="ready"><img src="img/chart_green.png" alt=""><span data-i18n-html="ready"></span></div>
  </div>
-    <div class="hrs" id="hrsBox"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>с</span><input id="tFrom" type="time"><span>до</span><input id="tTo" type="time"><b id="hrsVal"></b><button id="hrsOff" aria-label="Без часов">✕</button></div>
+    <div class="hrs" id="hrsBox"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="from"></span><input id="tFrom" type="text" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off"><span data-i18n="to"></span><input id="tTo" type="text" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off"><b id="hrsVal"></b><button id="hrsOff" aria-label="No hours">✕</button></div>
   </div>
   <div class="card c-green">
-    <h2><img src="img/pie.png" alt="">Распределение<img class="r" src="img/gear_light.png" alt="" style="width:28px;height:28px"></h2>
-    <div class="cat-head"><span>Категория</span><span>%</span><span id="curHead">Сумма</span></div>
+    <h2><img src="img/pie.png" alt=""><span data-i18n="split"></span><img class="r" src="img/gear_light.png" alt="" style="width:28px;height:28px"></h2>
+    <div class="cat-head"><span data-i18n="cat"></span><span>%</span><span id="curHead"></span></div>
     <div id="rows"></div>
-    <div class="rest-row" id="restRow"><img src="img/calc.png" alt=""><span class="sp">Не распределено</span><b id="restVal">0</b></div>
+    <div class="rest-row" id="restRow"><img src="img/calc.png" alt=""><span class="sp"></span><b id="restVal">0</b></div>
   </div>
-  <button class="btn-go" id="saveBtn" disabled><img src="img/bolt.png" alt="">Записать доход<svg class="ico dbl" viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
-  <div class="hint"><img src="img/bulb.png" alt=""><span>Введите % или сумму: второе поле посчитается само и подсветится.</span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></div>
+  <button class="btn-go" id="saveBtn" disabled><img src="img/bolt.png" alt=""><span data-i18n="save_income"></span><svg class="ico dbl" viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
+  <div class="hint"><img src="img/bulb.png" alt=""><span data-i18n="hint"></span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></div>
   <div class="tot-all" id="sumCard"></div>
 </section>
 
 <section id="scr-history" class="scr hidden">
   <div class="hdr">
-    <h1 class="g1">История</h1><div class="sub">Ваши финансовые результаты</div>
+    <h1 class="g1" data-i18n="tab_hist"></h1><div class="sub" data-i18n="hist_sub"></div>
     <img class="art" src="img/hdr_cal.png" alt="" style="right:-14px;top:-12px;width:170px">
   </div>
   <div class="seg" id="seg">
-    <button data-m="month"><img src="img/seg_month.png" alt="">Месяц</button><button data-m="quarter"><img src="img/seg_quarter.png" alt="">Квартал</button><button data-m="year"><img src="img/seg_year.png" alt="">Год</button><button data-m="all"><img src="img/seg_all.png" alt="">Всё время</button>
+    <button data-m="month"><img src="img/seg_month.png" alt=""><span data-i18n="m_month"></span></button><button data-m="quarter"><img src="img/seg_quarter.png" alt=""><span data-i18n="m_quarter"></span></button><button data-m="year"><img src="img/seg_year.png" alt=""><span data-i18n="m_year"></span></button><button data-m="all"><img src="img/seg_all.png" alt=""><span data-i18n="m_all"></span></button>
   </div>
-  <div class="pager" id="pager"><button id="pPrev" aria-label="Назад"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span class="lbl"><img src="img/pill_cal.png" alt=""><span id="pLbl"></span></span><button id="pNext" aria-label="Вперёд"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></div>
+  <div class="pager" id="pager"><button id="pPrev" aria-label="Back"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span class="lbl"><img src="img/pill_cal.png" alt=""><span id="pLbl"></span></span><button id="pNext" aria-label="Next"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></div>
   <div class="card c-green earn" id="hStats"></div>
-  <div class="card c-green" id="hourCard"><h2 style="font-size:19px"><svg class="ico" viewBox="0 0 24 24" style="width:30px;height:30px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Заработок в час</h2>
-    <div class="hseg" id="hseg"><button data-k="w" class="on">Недели</button><button data-k="m">Месяцы</button><button data-k="q">Кварталы</button></div>
+  <div class="card c-green" id="hourCard"><h2 style="font-size:19px"><svg class="ico" viewBox="0 0 24 24" style="width:30px;height:30px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="hour_title"></span></h2>
+    <div class="hseg" id="hseg"><button data-k="w" class="on" data-i18n="w_w"></button><button data-k="m" data-i18n="w_m"></button><button data-k="q" data-i18n="w_q"></button></div>
     <div id="hHour"></div></div>
-  <div class="card"><h2><img src="img/h_pie.png" alt="">По категориям<img class="r barbtn" src="img/h_barbtn.png" alt=""></h2><div id="hCats"></div><button class="mvbtn" id="mvBtn"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px;stroke-width:2.5"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>Снять / переложить</button></div>
-  <div class="card c-green"><h2 style="font-size:17px">Записи</h2><div id="hList"></div></div>
+  <div class="card"><h2><img src="img/h_pie.png" alt=""><span data-i18n="by_cat"></span><img class="r barbtn" src="img/h_barbtn.png" alt=""></h2><div id="hCats"></div><button class="mvbtn" id="mvBtn"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px;stroke-width:2.5"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg><span data-i18n="mv_btn"></span></button></div>
+  <div class="card c-green"><h2 style="font-size:17px" data-i18n="records"></h2><div id="hList"></div></div>
 </section>
 
 <section id="scr-settings" class="scr hidden">
   <div class="hdr with-ring" style="min-height:112px">
     <img class="ring" src="img/gear_ring.png" alt="">
-    <h1 class="g1">Настройки</h1><div class="sub">Настройте приложение<br>под себя</div>
+    <h1 class="g1" data-i18n="tab_set"></h1><div class="sub" data-i18n-html="set_sub"></div>
     <img class="art" src="img/hdr_gear.png" alt="" style="right:-18px;top:-14px;width:190px">
   </div>
   <div class="card">
-    <h2 style="font-size:17px"><img src="img/s_pie.png" alt="">Категории и проценты по умолчанию</h2>
+    <h2 style="font-size:17px"><img src="img/s_pie.png" alt=""><span data-i18n="set_cats"></span></h2>
     <div id="setCats" style="margin-top:8px"></div>
-    <button class="btn-add" id="addCat"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke-width:3"><path d="M12 5v14M5 12h14"/></svg>Добавить категорию</button>
+    <button class="btn-add" id="addCat"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke-width:3"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add_cat"></span></button>
   </div>
   <div class="card c-green" id="setSum">
-    <div class="sumrow"><img src="img/s_chart.png" alt=""><span class="t">Сумма процентов</span><span class="sumpill"><span id="setSumVal">0%</span><svg class="ico" id="setOk" viewBox="0 0 24 24" style="width:24px;height:24px;stroke-width:3.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div>
-    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Удалённая категория остаётся в истории.</div>
+    <div class="sumrow"><img src="img/s_chart.png" alt=""><span class="t" data-i18n="pct_sum"></span><span class="sumpill"><span id="setSumVal">0%</span><svg class="ico" id="setOk" viewBox="0 0 24 24" style="width:24px;height:24px;stroke-width:3.5"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></div>
+    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="removed_note"></span></div>
   </div>
   <div class="card">
-    <h2 style="font-size:19px"><img src="img/s_cal.png" alt="">Рабочие дни</h2>
+    <h2 style="font-size:19px"><img src="img/s_cal.png" alt=""><span data-i18n="workdays"></span></h2>
     <div class="days" id="days"></div>
-    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Нужны для среднего дохода за рабочий день.</div>
+    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="workdays_note"></span></div>
   </div>
   <div class="card">
-    <h2 style="font-size:19px"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Учёт часов<button class="tgl" id="tmTgl" aria-label="Включить учёт часов"></button></h2>
-    <div class="tmrow" id="tmRow"><span>Начало</span><input id="tmFrom" type="time"><span>Конец</span><input id="tmTo" type="time"></div>
-    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Время по умолчанию; при записи дохода его можно изменить для конкретного дня.</div>
+    <h2 style="font-size:19px"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="hours_title"></span><button class="tgl" id="tmTgl" aria-label="Hour tracking"></button></h2>
+    <div class="tmrow" id="tmRow"><span data-i18n="hours_start"></span><input id="tmFrom" type="text" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off"><span data-i18n="hours_end"></span><input id="tmTo" type="text" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off"></div>
+    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="hours_note"></span></div>
   </div>
   <div class="card c-green">
-    <div class="currow"><img src="img/s_coins.png" alt=""><span class="t">Валюта (подпись)</span>
-      <label class="csel"><span id="curShow"></span><svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="curSel" aria-label="Валюта"></select></label></div>
+    <div class="currow"><img src="img/s_coins.png" alt=""><span class="t" data-i18n="currency"></span>
+      <label class="csel"><span id="curShow"></span><svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="curSel" aria-label="Currency"></select></label></div>
+    <div class="currow" style="margin-top:12px"><svg class="ico" viewBox="0 0 24 24" style="width:40px;height:40px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="t" data-i18n="language"></span>
+      <label class="csel"><span id="langShow"></span><svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="langSel" aria-label="Language"></select></label></div>
   </div>
-  <button class="btn-save" id="saveSet"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke-width:3"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Сохранить</button>
+  <button class="btn-save" id="saveSet"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px;stroke-width:3"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i18n="save"></span></button>
   <div class="card">
-    <h2 style="font-size:19px"><img src="img/s_cloud.png" alt="">Резервная копия</h2>
-    <div class="bk"><button class="b1" id="exp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Сохранить файл</button><button class="b2" id="imp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Загрузить файл</button></div>
+    <h2 style="font-size:19px"><img src="img/s_cloud.png" alt=""><span data-i18n="backup"></span></h2>
+    <div class="bk"><button class="b1" id="exp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="save_file"></span></button><button class="b2" id="imp"><svg class="ico" viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg><span data-i18n="load_file"></span></button></div>
     <input type="file" id="impFile" accept="application/json,.json" hidden>
-    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Данные хранятся в памяти телефона.</div>
+    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-i18n="backup_note"></span></div>
   </div>
 </section>
 
 </main>
 
 <nav id="tabs">
-  <button data-s="input" class="on" style="--tc:#27e6ff"><img class="off" src="img/n_plus_off.png" alt=""><img class="on" src="img/n_plus_on.png" alt="">Ввод</button>
-  <button data-s="history" style="--tc:#35f0a0"><img class="off" src="img/n_bars_off.png" alt=""><img class="on" src="img/n_bars_on.png" alt="">История</button>
-  <button data-s="settings" style="--tc:#2fe6d0"><img class="off" src="img/n_gear_off.png" alt=""><img class="on" src="img/n_gear_on.png" alt="">Настройки</button>
+  <button data-s="input" class="on" style="--tc:#27e6ff"><img class="off" src="img/n_plus_off.png" alt=""><img class="on" src="img/n_plus_on.png" alt=""><span data-i18n="tab_in"></span></button>
+  <button data-s="history" style="--tc:#35f0a0"><img class="off" src="img/n_bars_off.png" alt=""><img class="on" src="img/n_bars_on.png" alt=""><span data-i18n="tab_hist"></span></button>
+  <button data-s="settings" style="--tc:#2fe6d0"><img class="off" src="img/n_gear_off.png" alt=""><img class="on" src="img/n_gear_on.png" alt=""><span data-i18n="tab_set"></span></button>
 </nav>
 
-<div class="sheet hidden" id="sheet"><div class="sheet-box"><h3 id="shT"></h3><p id="shP"></p><div class="btns"><button class="sbtn" id="shNo">Отмена</button><button class="sbtn danger" id="shYes">Да</button></div></div></div>
-<div class="sheet hidden" id="mvSheet"><div class="sheet-box"><h3>Снять / переложить</h3>
-<div class="mvf"><div class="mvtype"><button data-t="move" class="on">Переложить</button><button data-t="spend">Потратить</button></div>
-<label>Откуда<select id="mvFrom"></select></label><label id="mvToL">Куда<select id="mvTo"></select></label>
-<label>Сумма<input id="mvAmt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
-<label>Дата<input id="mvDate" type="date"></label></div>
-<div class="btns"><button class="sbtn" id="mvNo">Отмена</button><button class="sbtn ok" id="mvYes">Записать</button></div></div></div>
+<div class="sheet hidden" id="sheet"><div class="sheet-box"><h3 id="shT"></h3><p id="shP"></p><div class="btns"><button class="sbtn" id="shNo" data-i18n="cancel"></button><button class="sbtn danger" id="shYes">OK</button></div></div></div>
+<div class="sheet hidden" id="mvSheet"><div class="sheet-box"><h3 data-i18n="mv_btn"></h3>
+<div class="mvf"><div class="mvtype"><button data-t="move" class="on" data-i18n="mv_move"></button><button data-t="spend" data-i18n="mv_spend"></button></div>
+<label><span data-i18n="mv_from"></span><select id="mvFrom"></select></label><label id="mvToL"><span data-i18n="mv_to"></span><select id="mvTo"></select></label>
+<label><span data-i18n="mv_amt"></span><input id="mvAmt" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+<label><span data-i18n="mv_date"></span><input id="mvDate" type="date"></label></div>
+<div class="btns"><button class="sbtn" id="mvNo" data-i18n="cancel"></button><button class="sbtn ok" id="mvYes" data-i18n="record"></button></div></div></div>
 <div id="toast"></div>
 
 <script id="mc-main">
 'use strict';
 /* ---------- данные ---------- */
 const LS='matchast_v1';
+const TR={"title1":["Распределение","Split","Reparte","Divida","Einkommen","Répartissez","Gelirini","अपनी आय"],"title2":["дохода","your income","tus ingresos","sua renda","aufteilen","vos revenus","paylaştır","बाँटें"],"total":["Общий доход","Total income","Ingreso total","Renda total","Gesamteinkommen","Revenu total","Toplam gelir","कुल आय"],"ready":["Готов к<br>распределению","Ready to<br>split","Listo para<br>repartir","Pronto para<br>dividir","Bereit zur<br>Aufteilung","Prêt à<br>répartir","Paylaşıma<br>hazır","बाँटने के<br>लिए तैयार"],"split":["Распределение","Allocation","Distribución","Distribuição","Aufteilung","Répartition","Dağılım","बँटवारा"],"cat":["Категория","Category","Categoría","Categoria","Kategorie","Catégorie","Kategori","श्रेणी"],"sumH":["Сумма ({0})","Amount ({0})","Importe ({0})","Valor ({0})","Betrag ({0})","Montant ({0})","Tutar ({0})","राशि ({0})"],"rest":["Не распределено","Unallocated","Sin asignar","Não alocado","Nicht verteilt","Non réparti","Dağıtılmadı","अनावंटित"],"over":["Перебор","Over limit","Excedido","Excedido","Zu viel","Dépassement","Fazla","सीमा से अधिक"],"save_income":["Записать доход","Record income","Registrar ingreso","Registrar renda","Einkommen erfassen","Enregistrer le revenu","Geliri kaydet","आय दर्ज करें"],"hint":["Введите % или сумму: второе поле посчитается само и подсветится.","Enter % or an amount: the other field is calculated and highlighted.","Introduce % o importe: el otro campo se calcula y se resalta.","Informe % ou valor: o outro campo é calculado e destacado.","Gib % oder einen Betrag ein: das andere Feld wird berechnet und hervorgehoben.","Saisissez un % ou un montant : l’autre champ est calculé et surligné.","% veya tutar girin: diğer alan otomatik hesaplanır ve vurgulanır.","% या राशि डालें: दूसरा खाना अपने-आप गिना जाएगा और हाइलाइट होगा."],"from":["с","from","de","das","von","de","",""],"to":["до","to","a","às","bis","à","–","–"],"noh":["без часов","no hours","sin horas","sem horas","ohne Stunden","sans heures","saatsiz","बिना घंटे"],"hu":["ч","h","h","h","Std.","h","sa","घं"],"tab_in":["Ввод","Add","Añadir","Adicionar","Eingabe","Saisie","Ekle","जोड़ें"],"tab_hist":["История","History","Historial","Histórico","Verlauf","Historique","Geçmiş","इतिहास"],"tab_set":["Настройки","Settings","Ajustes","Ajustes","Einstellungen","Réglages","Ayarlar","सेटिंग्स"],"hist_sub":["Ваши финансовые результаты","Your financial results","Tus resultados financieros","Seus resultados financeiros","Deine Finanzergebnisse","Vos résultats financiers","Finansal sonuçlarınız","आपके वित्तीय नतीजे"],"m_month":["Месяц","Month","Mes","Mês","Monat","Mois","Ay","माह"],"m_quarter":["Квартал","Quarter","Trim.","Trim.","Quartal","Trim.","Çeyrek","तिमाही"],"m_year":["Год","Year","Año","Ano","Jahr","Année","Yıl","वर्ष"],"m_all":["Всё время","All time","Todo","Tudo","Gesamt","Tout","Tümü","सब"],"hour_title":["Заработок в час","Earnings per hour","Ingresos por hora","Ganho por hora","Verdienst pro Stunde","Gain par heure","Saatlik kazanç","प्रति घंटा कमाई"],"w_w":["Недели","Weeks","Semanas","Semanas","Wochen","Semaines","Haftalar","सप्ताह"],"w_m":["Месяцы","Months","Meses","Meses","Monate","Mois","Aylar","महीने"],"w_q":["Кварталы","Quarters","Trimestres","Trimestres","Quartale","Trimestres","Çeyrekler","तिमाहियाँ"],"by_cat":["По категориям","By category","Por categoría","Por categoria","Nach Kategorie","Par catégorie","Kategoriye göre","श्रेणी अनुसार"],"mv_btn":["Снять / переложить","Withdraw / move","Retirar / mover","Retirar / mover","Entnehmen / verschieben","Retirer / déplacer","Çek / aktar","निकालें / स्थानांतरित करें"],"mv_move":["Переложить","Move","Mover","Mover","Verschieben","Déplacer","Aktar","स्थानांतरित"],"mv_spend":["Потратить","Spend","Gastar","Gastar","Ausgeben","Dépenser","Harca","खर्च"],"mv_from":["Откуда","From","Desde","De","Von","De","Kaynak","कहाँ से"],"mv_to":["Куда","To","Hacia","Para","Nach","Vers","Hedef","कहाँ"],"mv_amt":["Сумма","Amount","Importe","Valor","Betrag","Montant","Tutar","राशि"],"mv_date":["Дата","Date","Fecha","Data","Datum","Date","Tarih","तारीख"],"cancel":["Отмена","Cancel","Cancelar","Cancelar","Abbrechen","Annuler","İptal","रद्द"],"record":["Записать","Record","Registrar","Registrar","Erfassen","Enregistrer","Kaydet","दर्ज करें"],"records":["Записи","Records","Registros","Registros","Einträge","Enregistrements","Kayıtlar","रिकॉर्ड"],"set_sub":["Настройте приложение<br>под себя","Make the app<br>work for you","Adapta la app<br>a ti","Ajuste o app<br>do seu jeito","Passe die App<br>an dich an","Adaptez l’app<br>à vos besoins","Uygulamayı<br>kendinize göre ayarlayın","ऐप को अपने<br>हिसाब से सेट करें"],"set_cats":["Категории и проценты по умолчанию","Categories and default percentages","Categorías y porcentajes por defecto","Categorias e porcentagens padrão","Kategorien und Standardprozente","Catégories et pourcentages par défaut","Kategoriler ve varsayılan yüzdeler","श्रेणियाँ और डिफ़ॉल्ट प्रतिशत"],"add_cat":["Добавить категорию","Add category","Añadir categoría","Adicionar categoria","Kategorie hinzufügen","Ajouter une catégorie","Kategori ekle","श्रेणी जोड़ें"],"pct_sum":["Сумма процентов","Percentage total","Suma de porcentajes","Soma das porcentagens","Prozentsumme","Somme des pourcentages","Yüzde toplamı","प्रतिशत योग"],"removed_note":["Удалённая категория остаётся в истории.","A deleted category stays in the history.","Una categoría eliminada permanece en el historial.","Uma categoria excluída permanece no histórico.","Eine gelöschte Kategorie bleibt im Verlauf.","Une catégorie supprimée reste dans l’historique.","Silinen kategori geçmişte kalır.","हटाई गई श्रेणी इतिहास में बनी रहती है."],"workdays":["Рабочие дни","Working days","Días laborables","Dias úteis","Arbeitstage","Jours ouvrés","Çalışma günleri","कार्य दिवस"],"workdays_note":["Нужны для среднего дохода за рабочий день.","Used for average income per working day.","Se usan para el ingreso medio por día laborable.","Usados para a renda média por dia útil.","Für das Durchschnittseinkommen pro Arbeitstag.","Servent au revenu moyen par jour ouvré.","Çalışma günü başına ortalama gelir için kullanılır.","प्रति कार्य दिवस औसत आय के लिए."],"hours_title":["Учёт часов","Hour tracking","Control de horas","Controle de horas","Stundenerfassung","Suivi des heures","Saat takibi","घंटों का हिसाब"],"hours_start":["Начало","Start","Inicio","Início","Beginn","Début","Başlangıç","शुरू"],"hours_end":["Конец","End","Fin","Fim","Ende","Fin","Bitiş","अंत"],"hours_note":["Время по умолчанию; при записи дохода его можно изменить для конкретного дня.","Default time; you can change it for a specific day when recording income.","Hora por defecto; puedes cambiarla para un día concreto al registrar un ingreso.","Horário padrão; você pode alterá-lo para um dia específico ao registrar a renda.","Standardzeit; beim Erfassen kannst du sie für einen Tag ändern.","Heure par défaut ; modifiable pour un jour précis lors de l’enregistrement.","Varsayılan saat; gelir kaydederken belirli bir gün için değiştirebilirsiniz.","डिफ़ॉल्ट समय; आय दर्ज करते समय किसी दिन के लिए बदल सकते हैं."],"currency":["Валюта (подпись)","Currency (label)","Moneda (etiqueta)","Moeda (rótulo)","Währung (Beschriftung)","Devise (libellé)","Para birimi (etiket)","मुद्रा (लेबल)"],"language":["Язык","Language","Idioma","Idioma","Sprache","Langue","Dil","भाषा"],"save":["Сохранить","Save","Guardar","Salvar","Speichern","Enregistrer","Kaydet","सहेजें"],"backup":["Резервная копия","Backup","Copia de seguridad","Backup","Sicherung","Sauvegarde","Yedek","बैकअप"],"save_file":["Сохранить файл","Save file","Guardar archivo","Salvar arquivo","Datei speichern","Enregistrer le fichier","Dosyayı kaydet","फ़ाइल सहेजें"],"load_file":["Загрузить файл","Load file","Cargar archivo","Carregar arquivo","Datei laden","Charger un fichier","Dosya yükle","फ़ाइल लोड करें"],"backup_note":["Данные хранятся в памяти телефона.","Data is stored on your phone.","Los datos se guardan en tu teléfono.","Os dados ficam no seu telefone.","Die Daten liegen auf deinem Telefon.","Les données sont stockées sur votre téléphone.","Veriler telefonunuzda saklanır.","डेटा आपके फ़ोन में रहता है."],"earned":["Заработано · {0}","Earned · {0}","Ganado · {0}","Ganho · {0}","Verdient · {0}","Gagné · {0}","Kazanç · {0}","कमाई · {0}"],"n_entries":["Записей","Entries","Registros","Registros","Einträge","Entrées","Kayıt","प्रविष्टियाँ"],"n_wdays":["Раб. дней","Work days","Días lab.","Dias úteis","Arbeitstage","Jours ouvrés","İş günü","कार्य दिवस"],"avg_day":["В среднем за рабочий день","Average per working day","Media por día laborable","Média por dia útil","Durchschnitt pro Arbeitstag","Moyenne par jour ouvré","İş günü başına ortalama","औसत प्रति कार्य दिवस"],"avg_hour":["В среднем за час · {0}","Average per hour · {0}","Media por hora · {0}","Média por hora · {0}","Durchschnitt pro Stunde · {0}","Moyenne par heure · {0}","Saat başına ortalama · {0}","औसत प्रति घंटा · {0}"],"spent":["Потрачено: −{0}","Spent: −{0}","Gastado: −{0}","Gasto: −{0}","Ausgegeben: −{0}","Dépensé : −{0}","Harcanan: −{0}","खर्च: −{0}"],"none_period":["За этот период доходов нет","No income in this period","Sin ingresos en este periodo","Sem renda neste período","Kein Einkommen in diesem Zeitraum","Aucun revenu sur cette période","Bu dönemde gelir yok","इस अवधि में कोई आय नहीं"],"none_rec":["Записей нет","No records","Sin registros","Sem registros","Keine Einträge","Aucun enregistrement","Kayıt yok","कोई रिकॉर्ड नहीं"],"hour_none":["Пока нет записей с часами. Включите часы и записывайте доход.","No entries with hours yet. Turn on hour tracking and record income.","Aún no hay registros con horas. Activa el control de horas y registra ingresos.","Ainda não há registros com horas. Ative o controle de horas e registre a renda.","Noch keine Einträge mit Stunden. Aktiviere die Stundenerfassung und erfasse Einkommen.","Aucune entrée avec heures. Activez le suivi des heures et enregistrez vos revenus.","Henüz saatli kayıt yok. Saat takibini açın ve gelir kaydedin.","अभी घंटों वाला कोई रिकॉर्ड नहीं. घंटों का हिसाब चालू करें और आय दर्ज करें."],"hour_one":["Пока один период — сравнивать не с чем","Only one period so far — nothing to compare","Solo un periodo — nada con que comparar","Só um período — nada para comparar","Erst ein Zeitraum — kein Vergleich möglich","Une seule période — rien à comparer","Şimdilik tek dönem — karşılaştırma yok","अभी एक ही अवधि — तुलना के लिए कुछ नहीं"],"vs_prev":["к прошлому периоду","vs previous period","vs periodo anterior","vs período anterior","zum Vorzeitraum","vs période précédente","önceki döneme göre","पिछली अवधि की तुलना में"],"per_h":["/ч","/h","/h","/h","/Std.","/h","/sa","/घं"],"written":["Записано","Recorded","Registrado","Registrado","Erfasst","Enregistré","Kaydedildi","दर्ज हुआ"],"deleted":["Удалено","Deleted","Eliminado","Excluído","Gelöscht","Supprimé","Silindi","हटाया गया"],"moved":["Переложено","Moved","Movido","Movido","Verschoben","Déplacé","Aktarıldı","स्थानांतरित"],"saved":["Сохранено","Saved","Guardado","Salvo","Gespeichert","Enregistré","Kaydedildi","सहेजा गया"],"enter_amt":["Введите сумму","Enter an amount","Introduce un importe","Informe um valor","Betrag eingeben","Saisissez un montant","Tutar girin","राशि डालें"],"diff_cat":["Выберите разные категории","Choose different categories","Elige categorías distintas","Escolha categorias diferentes","Wähle verschiedene Kategorien","Choisissez des catégories différentes","Farklı kategoriler seçin","अलग श्रेणियाँ चुनें"],"only_has":["В «{0}» только {1}","«{0}» has only {1}","En «{0}» solo hay {1}","Em «{0}» há apenas {1}","In „{0}“ sind nur {1}","Dans « {0} » il n’y a que {1}","«{0}» içinde yalnızca {1} var","«{0}» में केवल {1} है"],"min_cat":["Нужна хотя бы одна категория","At least one category is required","Se necesita al menos una categoría","É necessária pelo menos uma categoria","Mindestens eine Kategorie nötig","Au moins une catégorie est requise","En az bir kategori gerekli","कम से कम एक श्रेणी चाहिए"],"pct_over":["Сумма процентов больше 100%","Percentages add up to more than 100%","Los porcentajes suman más de 100%","As porcentagens somam mais de 100%","Die Prozente ergeben mehr als 100%","Les pourcentages dépassent 100 %","Yüzdeler 100%’ü aşıyor","प्रतिशत का योग 100% से अधिक है"],"bad_file":["Файл не подходит","This file doesn’t fit","Archivo no válido","Arquivo inválido","Datei ungeeignet","Fichier non valide","Dosya uygun değil","फ़ाइल उपयुक्त नहीं"],"copy_loaded":["Копия загружена","Backup loaded","Copia cargada","Backup carregado","Sicherung geladen","Sauvegarde chargée","Yedek yüklendi","बैकअप लोड हुआ"],"del_rec_t":["Удалить запись?","Delete this record?","¿Eliminar el registro?","Excluir o registro?","Eintrag löschen?","Supprimer l’enregistrement ?","Kayıt silinsin mi?","रिकॉर्ड हटाएँ?"],"del_rec_p":["{0} · {1}. Это нельзя отменить.","{0} · {1}. This cannot be undone.","{0} · {1}. No se puede deshacer.","{0} · {1}. Isso não pode ser desfeito.","{0} · {1}. Das lässt sich nicht rückgängig machen.","{0} · {1}. Action irréversible.","{0} · {1}. Bu geri alınamaz.","{0} · {1}. इसे वापस नहीं किया जा सकता."],"del_mv_t":["Удалить перенос?","Delete this transfer?","¿Eliminar el traslado?","Excluir a transferência?","Verschiebung löschen?","Supprimer le transfert ?","Aktarım silinsin mi?","स्थानांतरण हटाएँ?"],"del_mv_p":["{0} · {1}. Проценты пересчитаются.","{0} · {1}. Percentages will be recalculated.","{0} · {1}. Los porcentajes se recalcularán.","{0} · {1}. As porcentagens serão recalculadas.","{0} · {1}. Die Prozente werden neu berechnet.","{0} · {1}. Les pourcentages seront recalculés.","{0} · {1}. Yüzdeler yeniden hesaplanır.","{0} · {1}. प्रतिशत फिर से गिने जाएँगे."],"del_btn":["Удалить","Delete","Eliminar","Excluir","Löschen","Supprimer","Sil","हटाएँ"],"del_cat_t":["Удалить категорию?","Delete category?","¿Eliminar la categoría?","Excluir a categoria?","Kategorie löschen?","Supprimer la catégorie ?","Kategori silinsin mi?","श्रेणी हटाएँ?"],"del_cat_p":["«{0}» исчезнет из списка, но останется в истории. Изменение применится после «Сохранить».","“{0}” will disappear from the list but stay in the history. The change applies after “Save”.","«{0}» saldrá de la lista pero seguirá en el historial. El cambio se aplica al pulsar «Guardar».","«{0}» sairá da lista, mas ficará no histórico. A mudança vale após «Salvar».","„{0}“ verschwindet aus der Liste, bleibt aber im Verlauf. Gilt nach „Speichern“.","« {0} » disparaît de la liste mais reste dans l’historique. Appliqué après « Enregistrer ».","«{0}» listeden kalkar ama geçmişte kalır. Değişiklik «Kaydet» sonrası uygulanır.","«{0}» सूची से हट जाएगी पर इतिहास में रहेगी. बदलाव «सहेजें» के बाद लागू होगा."],"unsaved_t":["Сохранить изменения?","Save changes?","¿Guardar los cambios?","Salvar as alterações?","Änderungen speichern?","Enregistrer les modifications ?","Değişiklikler kaydedilsin mi?","बदलाव सहेजें?"],"unsaved_p":["В настройках есть несохранённые изменения.","You have unsaved changes in Settings.","Hay cambios sin guardar en Ajustes.","Há alterações não salvas em Ajustes.","In den Einstellungen gibt es ungespeicherte Änderungen.","Des modifications ne sont pas enregistrées.","Ayarlarda kaydedilmemiş değişiklikler var.","सेटिंग्स में बिना सहेजे बदलाव हैं."],"dont_save":["Не сохранять","Don’t save","No guardar","Não salvar","Nicht speichern","Ne pas enregistrer","Kaydetme","न सहेजें"],"load_t":["Загрузить копию?","Load backup?","¿Cargar la copia?","Carregar o backup?","Sicherung laden?","Charger la sauvegarde ?","Yedek yüklensin mi?","बैकअप लोड करें?"],"load_p":["Текущие данные ({0} записей) будут заменены данными из файла ({1} записей).","Current data ({0} records) will be replaced with the file’s data ({1} records).","Los datos actuales ({0} registros) se sustituirán por los del archivo ({1} registros).","Os dados atuais ({0} registros) serão substituídos pelos do arquivo ({1} registros).","Die aktuellen Daten ({0} Einträge) werden durch die der Datei ({1} Einträge) ersetzt.","Les données actuelles ({0} entrées) seront remplacées par celles du fichier ({1} entrées).","Mevcut veriler ({0} kayıt) dosyadaki verilerle ({1} kayıt) değiştirilecek.","मौजूदा डेटा ({0} रिकॉर्ड) फ़ाइल के डेटा ({1} रिकॉर्ड) से बदल दिया जाएगा."],"replace":["Заменить","Replace","Reemplazar","Substituir","Ersetzen","Remplacer","Değiştir","बदलें"],"no_income":["Доходов пока нет. Введите первую сумму.","No income yet. Enter your first amount.","Aún no hay ingresos. Introduce el primero.","Ainda sem renda. Informe o primeiro valor.","Noch kein Einkommen. Gib den ersten Betrag ein.","Aucun revenu. Saisissez un premier montant.","Henüz gelir yok. İlk tutarı girin.","अभी कोई आय नहीं. पहली राशि डालें."],"sum_line":["Всего с начала (с {0}): <b>{1}</b> · записей {2}","Total since {0}: <b>{1}</b> · {2} entries","Total desde {0}: <b>{1}</b> · {2} registros","Total desde {0}: <b>{1}</b> · {2} registros","Gesamt seit {0}: <b>{1}</b> · {2} Einträge","Total depuis le {0} : <b>{1}</b> · {2} entrées","{0} tarihinden beri: <b>{1}</b> · {2} kayıt","{0} से कुल: <b>{1}</b> · {2} रिकॉर्ड"],"sum_avg":[" · в среднем за раб. день <b>{0}</b>"," · average per working day <b>{0}</b>"," · media por día laborable <b>{0}</b>"," · média por dia útil <b>{0}</b>"," · Ø pro Arbeitstag <b>{0}</b>"," · moyenne par jour ouvré <b>{0}</b>"," · iş günü ortalaması <b>{0}</b>"," · औसत प्रति कार्य दिवस <b>{0}</b>"],"new_cat":["Новая категория","New category","Nueva categoría","Nova categoria","Neue Kategorie","Nouvelle catégorie","Yeni kategori","नई श्रेणी"],"noname":["Без названия","Untitled","Sin nombre","Sem nome","Ohne Namen","Sans nom","Adsız","बिना नाम"],"all_time":["За всё время","All time","Todo el tiempo","Todo o período","Gesamtzeit","Depuis le début","Tüm zamanlar","पूरा समय"],"q_lbl":["{0} кв. {1}","Q{0} {1}","T{0} {1}","T{0} {1}","Q{0} {1}","T{0} {1}","{0}. çeyrek {1}","तिमाही {0} {1}"],"mv_spend_to":["{0} → расход","{0} → spent","{0} → gasto","{0} → gasto","{0} → Ausgabe","{0} → dépense","{0} → harcama","{0} → खर्च"],"c_food":["Питание","Food","Comida","Alimentação","Essen","Alimentation","Yemek","भोजन"],"c_home":["Аренда","Rent","Alquiler","Aluguel","Miete","Loyer","Kira","किराया"],"c_market":["Рынок","Groceries","Mercado","Mercado","Einkäufe","Courses","Market","बाज़ार"],"c_tools":["На решение проблем","Fix problems","Imprevistos","Imprevistos","Probleme lösen","Imprévus","Sorunlar için","समस्याओं के लिए"],"c_car":["Машина","Car","Coche","Carro","Auto","Voiture","Araba","गाड़ी"]};
+const LANGS=['ru','en','es','pt','de','fr','tr','hi'];
+const LNAMES={ru:'Русский',en:'English',es:'Español',pt:'Português',de:'Deutsch',fr:'Français',tr:'Türkçe',hi:'हिन्दी'};
+const LOC={ru:'ru-RU',en:'en-GB',es:'es-ES',pt:'pt-BR',de:'de-DE',fr:'fr-FR',tr:'tr-TR',hi:'hi-IN'};
+let LANG='ru',LI=0,NF=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),MONTHS=[],MSHORT=[],WD=[],DF=null;
+function t(k){let e=TR[k],s=e?(e[LI]||e[1]||e[0]):k;for(let i=1;i<arguments.length;i++)s=s.split('{'+(i-1)+'}').join(arguments[i]);return s;}
+function detectLang(){const l=((navigator.language||'en')+'').slice(0,2).toLowerCase();return LANGS.indexOf(l)>=0?l:'en';}
+function cap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
+function setLang(l){
+  LANG=LANGS.indexOf(l)>=0?l:'en'; LI=LANGS.indexOf(LANG); const loc=LOC[LANG];
+  try{NF=new Intl.NumberFormat(loc,{maximumFractionDigits:2});}catch(e){}
+  try{
+    MONTHS=[];MSHORT=[];WD=[];
+    const fm=new Intl.DateTimeFormat(loc,{month:'long'}),fs=new Intl.DateTimeFormat(loc,{month:'short'}),fw=new Intl.DateTimeFormat(loc,{weekday:'short'});
+    for(let i=0;i<12;i++){MONTHS.push(cap(fm.format(new Date(2023,i,15))));MSHORT.push(cap(fs.format(new Date(2023,i,15)).replace('.','')));}
+    for(let i=0;i<7;i++) WD.push(cap(fw.format(new Date(2023,0,1+i)).replace('.','')));
+    DF=new Intl.DateTimeFormat(loc,{day:'2-digit',month:'2-digit',year:'numeric'});
+  }catch(e){DF=null;}
+  document.documentElement.lang=LANG;
+}
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml);});
+}
+const CODES=['GEL','RUB','USD','EUR','UAH','TRY','INR','BRL','GBP'];
+const CUR_RU={GEL:'Лари',RUB:'Рубли',USD:'Доллары',EUR:'Евро',UAH:'Гривны',TRY:'Лиры',INR:'Рупии',BRL:'Реалы',GBP:'Фунты'};
+const CUR_SYM={GEL:'₾',RUB:'₽',USD:'$',EUR:'€',UAH:'₴',TRY:'₺',INR:'₹',BRL:'R$',GBP:'£'};
+function curLabel(code){code=code||S.cur;return LANG==='ru'?(CUR_RU[code]||code):(CUR_SYM[code]||code);}
+function curOptText(c){if(LANG==='ru')return CUR_RU[c];let n='';try{n=new Intl.DisplayNames(LOC[LANG],{type:'currency'}).of(c);}catch(e){}return (n&&n!==c?n+' ':'')+'('+CUR_SYM[c]+')';}
+function cn(c){return c.name||(c.k?t('c_'+c.k):t('noname'));}
 const DEF_CATS=[['Питание','food',0],['Аренда','home',1],['Рынок','market',2],['На решение проблем','tools',3],['Машина','car',4]];
-const CURS=['Лари','Рубли','Доллары','Евро','Гривны'];
-const CUR_MAP={'₾':'Лари','₽':'Рубли','$':'Доллары','€':'Евро','₴':'Гривны','лари':'Лари','gel':'Лари'};
+const CUR_MAP={'₾':'GEL','₽':'RUB','$':'USD','€':'EUR','₴':'UAH','Лари':'GEL','Рубли':'RUB','Доллары':'USD','Евро':'EUR','Гривны':'UAH'};
 const COLORS=[ // [цвет, градиент-от, градиент-до]
  ['#ffb020','#ff8a00','#ffd400'],['#2f8cff','#1e7bff','#5fd0ff'],['#35d36a','#25c93a','#7dff4a'],
  ['#a35cff','#8b4dff','#c58bff'],['#22d3ee','#14b8ff','#5ff0ff'],['#ff4fa0','#ff2d8a','#ff8ac0'],
  ['#ffe14d','#ffc400','#fff27a'],['#ff6b6b','#ff3d3d','#ff9a8a']];
 const IMGPFX={i:'i_',s:'s_',h:'h_'};
 const KNOWN_IC=['food','home','market','tools','car'];
-let S={cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'Лари'};
+let S={cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'GEL',lang:''};
 function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function load(){
   try{const r=localStorage.getItem(LS); if(r){const o=JSON.parse(r); if(o&&typeof o==='object') S=Object.assign(S,o);}}catch(e){}
-  if(!Array.isArray(S.cats)||!S.cats.length) S.cats=DEF_CATS.map(d=>({id:uid(),name:d[0],pct:0,ic:d[1],ci:d[2]}));
+  if(!Array.isArray(S.cats)||!S.cats.length) S.cats=DEF_CATS.map(d=>({id:uid(),name:'',k:d[1],pct:0,ic:d[1],ci:d[2]}));
   if(!Array.isArray(S.entries)) S.entries=[];
   if(!Array.isArray(S.moves)) S.moves=[];
   if(!S.tm||typeof S.tm!=='object') S.tm={on:true,from:'09:00',to:'18:00'};
@@ -362,10 +393,13 @@ function load(){
     const d=DEF_CATS.find(x=>x[0]===c.name);
     if(typeof c.ci!=='number') c.ci=d?d[2]:i%COLORS.length;
     if(!c.ic) c.ic=d?d[1]:'pie';
+    if(d&&c.name===d[0]){c.name='';c.k=d[1];}
+    if(!c.k&&KNOWN_IC.indexOf(c.ic)>=0&&!c.name) c.k=c.ic;
   });
   let cu=typeof S.cur==='string'?S.cur.trim():'';
-  if(CURS.indexOf(cu)<0) cu=CUR_MAP[cu]||CUR_MAP[cu.toLowerCase()]||'Лари';
+  if(CODES.indexOf(cu)<0) cu=CUR_MAP[cu]||CUR_MAP[cu.toLowerCase()]||'GEL';
   S.cur=cu;
+  if(LANGS.indexOf(S.lang)<0) S.lang='';
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
 
@@ -376,31 +410,28 @@ function pad(n){return String(n).padStart(2,'0');}
 function ds(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function parseDs(s){const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);}
 function todayStr(){return ds(new Date());}
-function dmy(s){const a=s.split('-');return a[2]+'.'+a[1]+'.'+a[0];}
-const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-const NF=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
-function money(n){return NF.format(Math.round(n*100)/100)+' '+S.cur;}
+function dmy(s){const a=s.split('-');try{if(DF)return DF.format(new Date(+a[0],+a[1]-1,+a[2]));}catch(e){}return a[2]+'.'+a[1]+'.'+a[0];}
+function money(n){return NF.format(Math.round(n*100)/100)+' '+curLabel();}
 function r2(n){return Math.round(n*100)/100;}
 function parseNum(s){const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?v:0;}
 function fmtIn(n){return n?String(r2(n)).replace('.',','):'';}
 function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),1800);}
 function confirmSheet(title,text,yesLabel,cb,noLabel,noCb){
-  $('shT').textContent=title;$('shP').textContent=text;$('shYes').textContent=yesLabel||'Да';$('shNo').textContent=noLabel||'Отмена';
+  $('shT').textContent=title;$('shP').textContent=text;$('shYes').textContent=yesLabel||'Да';$('shNo').textContent=noLabel||t('cancel');
   $('shYes').className='sbtn '+(noLabel?'ok':'danger');
   $('sheet').classList.remove('hidden');
   $('shNo').onclick=()=>{$('sheet').classList.add('hidden');if(noCb)noCb();};
   $('shYes').onclick=()=>{$('sheet').classList.add('hidden');cb();};
 }
 function meta(id){
-  if(id==='rest') return {name:'Не распределено',ic:'dots',ci:-1};
+  if(id==='rest') return {name:t('rest'),ic:'dots',ci:-1};
   const c=S.cats.find(x=>x.id===id);
-  if(c) return {name:c.name,ic:c.ic,ci:c.ci};
+  if(c) return {name:cn(c),ic:c.ic,ci:c.ci};
   const m=S.am[id]||{};
-  return {name:S.archive[id]||'Без названия',ic:m.ic||'pie',ci:typeof m.ci==='number'?m.ci:0};
+  return {name:S.archive[id]||t('noname'),ic:m.ic||'pie',ci:typeof m.ci==='number'?m.ci:0};
 }
-function catName(id,fallback){if(id==='rest')return 'Не распределено';const c=S.cats.find(x=>x.id===id);return c?c.name:(S.archive[id]||fallback||'Без названия');}
+function catName(id,fallback){if(id==='rest')return t('rest');const c=S.cats.find(x=>x.id===id);return c?cn(c):(S.archive[id]||fallback||t('noname'));}
 function icon(page,ic){return 'img/'+IMGPFX[page]+(ic||'pie')+'.png';}
 
 /* ---------- тема: тёмный неон ---------- */
@@ -408,21 +439,27 @@ function applyTheme(){
   try{if(window.MatChastNative&&MatChastNative.setBars) MatChastNative.setBars('#050b24','#060d2c');}catch(e){}
 }
 function refreshCur(){
-  $('curLbl').textContent=S.cur; $('curPill').textContent=S.cur; $('curHead').textContent='Сумма ('+S.cur+')';
+  const cl=curLabel(); $('curLbl').textContent=cl; $('curPill').textContent=cl; $('curHead').textContent=t('sumH',cl);
   $('curSel2').value=S.cur;
 }
 
 /* ---------- часы ---------- */
+function TOK(v){const m=/^(\d\d):(\d\d)$/.exec(v||'');return !!m&&+m[1]<24&&+m[2]<60;}
+['tFrom','tTo','tmFrom','tmTo'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'').slice(0,4);el.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d;if(TOK(el.value))el.dataset.ok=el.value;});
+  el.addEventListener('blur',()=>{if(!TOK(el.value)){const d=el.value.replace(/\D/g,'');let v='';if(d.length===1||d.length===2)v=('0'+d).slice(-2)+':00';else if(d.length===3)v='0'+d[0]+':'+d.slice(1);if(TOK(v)){el.value=v;}else el.value=el.dataset.ok||'';el.dispatchEvent(new Event('input',{bubbles:true}));}});
+});
 function hrsBetween(a,b){const p=a.split(':').map(Number),q=b.split(':').map(Number);if(p.length<2||q.length<2||p.some(isNaN)||q.some(isNaN))return 0;let d=(q[0]*60+q[1])-(p[0]*60+p[1]);if(d<=0)d+=1440;return d/60;}
-function fmtH(h){return NF.format(r2(h))+' ч';}
+function fmtH(h){return NF.format(r2(h))+' '+t('hu');}
 let NOH=false;
 function plateRefresh(){
   $('hrsBox').style.display=S.tm.on?'':'none';
   $('hrsBox').classList.toggle('skip',NOH);
-  $('hrsVal').textContent=NOH?'без часов':fmtH(hrsBetween($('tFrom').value,$('tTo').value));
+  $('hrsVal').textContent=NOH?t('noh'):fmtH(hrsBetween($('tFrom').value,$('tTo').value));
   $('hrsOff').textContent=NOH?'↺':'✕';
 }
-function plateReset(){$('tFrom').value=S.tm.from;$('tTo').value=S.tm.to;NOH=false;plateRefresh();}
+function plateReset(){$('tFrom').value=S.tm.from;$('tTo').value=S.tm.to;$('tFrom').dataset.ok=S.tm.from;$('tTo').dataset.ok=S.tm.to;NOH=false;plateRefresh();}
 ['tFrom','tTo'].forEach(id=>$(id).addEventListener('input',plateRefresh));
 $('hrsOff').addEventListener('click',()=>{NOH=!NOH;plateRefresh();});
 function hourly(from,to){
@@ -435,8 +472,8 @@ function periods(kind,n){
   for(let i=n-1;i>=0;i--){
     let a,b,l;
     if(kind==='w'){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate());const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd-7*i);a=d;b=new Date(d.getFullYear(),d.getMonth(),d.getDate()+6);l=pad(a.getDate())+'.'+pad(a.getMonth()+1);}
-    else if(kind==='m'){a=new Date(t.getFullYear(),t.getMonth()-i,1);b=new Date(a.getFullYear(),a.getMonth()+1,0);l=MONTHS[a.getMonth()].slice(0,3)+' '+String(a.getFullYear()).slice(2);}
-    else{const q=Math.floor(t.getMonth()/3)-i;a=new Date(t.getFullYear(),q*3,1);b=new Date(a.getFullYear(),a.getMonth()+3,0);l=(Math.floor(a.getMonth()/3)+1)+' кв. '+String(a.getFullYear()).slice(2);}
+    else if(kind==='m'){a=new Date(t.getFullYear(),t.getMonth()-i,1);b=new Date(a.getFullYear(),a.getMonth()+1,0);l=MSHORT[a.getMonth()]+' '+String(a.getFullYear()).slice(2);}
+    else{const q=Math.floor(t.getMonth()/3)-i;a=new Date(t.getFullYear(),q*3,1);b=new Date(a.getFullYear(),a.getMonth()+3,0);l=t('q_lbl',Math.floor(a.getMonth()/3)+1,String(a.getFullYear()).slice(2));}
     out.push({from:ds(a),to:ds(b),label:l});
   }
   return out;
@@ -446,14 +483,14 @@ function renderHour(){
   $('hourCard').style.display=S.tm.on?'':'none'; if(!S.tm.on) return;
   document.querySelectorAll('#hseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===HK));
   const ps=periods(HK,8).map(p=>Object.assign(p,{r:hourly(p.from,p.to)}));
-  if(!ps.some(p=>p.r)){$('hHour').innerHTML='<div class="empty">Пока нет записей с часами. Включите часы и записывайте доход.</div>';return;}
+  if(!ps.some(p=>p.r)){$('hHour').innerHTML='<div class="empty">'+t('hour_none')+'</div>';return;}
   let li=ps.length-1; while(li>=0&&!ps[li].r) li--;
   let pi=li-1; while(pi>=0&&!ps[pi].r) pi--;
   const cur=ps[li], prev=pi>=0?ps[pi]:null;
   let chg='';
-  if(prev){const d=(cur.r.rate/prev.r.rate-1)*100;chg=`<span class="chg ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${NF.format(Math.abs(r2(d)))}% к прошлому периоду</span>`;}
+  if(prev){const d=(cur.r.rate/prev.r.rate-1)*100;chg=`<span class="chg ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${NF.format(Math.abs(r2(d)))}% ${t('vs_prev')}</span>`;}
   const mx=Math.max.apply(null,ps.map(p=>p.r?p.r.rate:0));
-  let html=`<div class="hnow">${money(cur.r.rate)}/ч</div><div>${chg||'<span class="muted">Пока один период — сравнивать не с чем</span>'}</div><div style="margin-top:10px">`;
+  let html=`<div class="hnow">${money(cur.r.rate)}${t('per_h')}</div><div>${chg||'<span class="muted">'+t('hour_one')+'</span>'}</div><div style="margin-top:10px">`;
   ps.forEach((p,i)=>{
     let c='';
     if(p.r){let j=i-1;while(j>=0&&!ps[j].r)j--;if(j>=0){const d=(p.r.rate/ps[j].r.rate-1)*100;c=`<small class="chg ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${NF.format(Math.abs(r2(d)))}%</small>`;}}
@@ -490,7 +527,7 @@ function renderRows(){
     const r=IN.rows[c.id], col=COLORS[c.ci%COLORS.length][0];
     return `<div class="cat-row" data-id="${c.id}" style="--c:${col}">
       <img class="ci" src="${icon('i',c.ic)}" alt="">
-      <span class="cat-name">${esc(c.name)}</span>
+      <span class="cat-name">${esc(cn(c))}</span>
       <span class="fw p"><input class="num pct${r.mode==='amt'?' auto':''}" type="text" inputmode="decimal" placeholder="0" value="${fmtIn(r.pct)}" data-k="pct"></span>
       <span class="fw"><input class="num amt${r.mode==='pct'?' auto':''}" type="text" inputmode="decimal" placeholder="0" value="${IN.total>0||r.mode==='amt'?fmtIn(r.amt):''}" data-k="amt">${PEN}</span>
     </div>`;}).join('');
@@ -503,15 +540,15 @@ function sums(){
 function updateRest(){
   const s=sums(), bad=s.rest<-0.004;
   $('restRow').classList.toggle('bad',bad);
-  $('restRow').querySelector('.sp').textContent=bad?'Перебор':'Не распределено';
-  $('restVal').textContent=NF.format(Math.abs(s.rest))+' '+S.cur+' · '+r2(Math.abs(100-s.sp))+'%';
+  $('restRow').querySelector('.sp').textContent=bad?t('over'):t('rest');
+  $('restVal').textContent=NF.format(Math.abs(s.rest))+' '+curLabel()+' · '+r2(Math.abs(100-s.sp))+'%';
   $('saveBtn').disabled=!(IN.total>0)||bad;
 }
 function renderSummary(){
   const E=S.entries, tot=E.reduce((a,e)=>a+e.total,0);
-  if(!E.length){$('sumCard').innerHTML='Доходов пока нет. Введите первую сумму.';return;}
+  if(!E.length){$('sumCard').innerHTML=t('no_income');return;}
   const first=E.reduce((m,e)=>e.date<m?e.date:m,E[0].date), wd=countWork(first,todayStr());
-  $('sumCard').innerHTML=`Всего с начала (с ${dmy(first)}): <b>${money(tot)}</b> · записей ${E.length}`+(wd?` · в среднем за раб. день <b>${money(tot/wd)}</b>`:'');
+  $('sumCard').innerHTML=t('sum_line',dmy(first),money(tot),E.length)+(wd?t('sum_avg',money(tot/wd)):'');
 }
 $('total').addEventListener('input',e=>{
   IN.total=parseNum(e.target.value); recalc();
@@ -538,13 +575,13 @@ $('rows').addEventListener('input',e=>{
 $('saveBtn').addEventListener('click',()=>{
   const s=sums(); if(!(IN.total>0)||s.rest<-0.004) return;
   const date=$('date').value||todayStr();
-  const parts=S.cats.map(c=>({id:c.id,name:c.name,amt:IN.rows[c.id].amt})).filter(p=>p.amt>0);
+  const parts=S.cats.map(c=>({id:c.id,name:cn(c),amt:IN.rows[c.id].amt})).filter(p=>p.amt>0);
   const en={id:uid(),date:date,total:r2(IN.total),parts:parts,rest:s.rest>0.004?s.rest:0};
   if(S.tm.on&&!NOH){const h=hrsBetween($('tFrom').value,$('tTo').value); if(h>0){en.hrs=r2(h);en.tf=$('tFrom').value;en.tt=$('tTo').value;}}
   S.entries.push(en);
   save();
   IN.total=0; $('total').value=''; initRows(); renderRows(); renderSummary(); plateReset();
-  toast('Записано');
+  toast(t('written'));
 });
 $('date').addEventListener('input',()=>{$('dateTxt').textContent=dmy($('date').value||todayStr());});
 $('curSel2').addEventListener('change',e=>{S.cur=e.target.value;save();refreshCur();updateRest();renderSummary();});
@@ -559,7 +596,7 @@ function aggregate(from,to,upto){
   return g;
 }
 let MV={type:'move'};
-function mvOpts(){return S.cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')+'<option value="rest">Не распределено</option>';}
+function mvOpts(){return S.cats.map(c=>`<option value="${c.id}">${esc(cn(c))}</option>`).join('')+'<option value="rest">'+t('rest')+'</option>';}
 function mvSetType(t){MV.type=t;document.querySelectorAll('#mvSheet .mvtype button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('mvToL').style.display=t==='move'?'':'none';}
 $('mvBtn').addEventListener('click',()=>{
   $('mvFrom').innerHTML=mvOpts(); $('mvTo').innerHTML=mvOpts(); if($('mvTo').options.length>1) $('mvTo').selectedIndex=1;
@@ -569,12 +606,12 @@ document.querySelector('#mvSheet .mvtype').addEventListener('click',e=>{const b=
 $('mvNo').addEventListener('click',()=>$('mvSheet').classList.add('hidden'));
 $('mvYes').addEventListener('click',()=>{
   const amt=parseNum($('mvAmt').value), from=$('mvFrom').value, to=$('mvTo').value, date=$('mvDate').value||todayStr();
-  if(!(amt>0)){toast('Введите сумму');return;}
-  if(MV.type==='move'&&from===to){toast('Выберите разные категории');return;}
+  if(!(amt>0)){toast(t('enter_amt'));return;}
+  if(MV.type==='move'&&from===to){toast(t('diff_cat'));return;}
   const bal=aggregate('0000-01-01','9999-12-31')[from]||0;
-  if(amt>bal+0.004){toast('В «'+catName(from)+'» только '+money(bal));return;}
+  if(amt>bal+0.004){toast(t('only_has',catName(from),money(bal)));return;}
   S.moves.push({id:uid(),date:date,type:MV.type,from:from,to:MV.type==='move'?to:'',amt:r2(amt)});
-  save(); $('mvSheet').classList.add('hidden'); renderHistory(); toast(MV.type==='move'?'Переложено':'Записано');
+  save(); $('mvSheet').classList.add('hidden'); renderHistory(); toast(t(MV.type==='move'?'moved':'written'));
 });
 
 /* ---------- история ---------- */
@@ -587,9 +624,9 @@ function countWork(from,to){
 function histRange(){
   const y=H.ref.getFullYear(),m=H.ref.getMonth();
   if(H.mode==='month') return {from:ds(new Date(y,m,1)),to:ds(new Date(y,m+1,0)),label:MONTHS[m]+' '+y};
-  if(H.mode==='quarter'){const q=Math.floor(m/3);return {from:ds(new Date(y,q*3,1)),to:ds(new Date(y,q*3+3,0)),label:(q+1)+' кв. '+y};}
+  if(H.mode==='quarter'){const q=Math.floor(m/3);return {from:ds(new Date(y,q*3,1)),to:ds(new Date(y,q*3+3,0)),label:t('q_lbl',q+1,y)};}
   if(H.mode==='year') return {from:y+'-01-01',to:y+'-12-31',label:String(y)};
-  return {from:'0000-01-01',to:'9999-12-31',label:'За всё время'};
+  return {from:'0000-01-01',to:'9999-12-31',label:t('all_time')};
 }
 function shiftHist(dir){
   const y=H.ref.getFullYear(),m=H.ref.getMonth();
@@ -615,26 +652,26 @@ function renderHistory(){
   const mvs=S.moves.filter(m=>m.date>=R.from&&m.date<=R.to);
   const agg=aggregate(R.from,R.to), spent=mvs.reduce((a,m)=>a+(m.type==='spend'?m.amt:0),0), net=total-spent;
   $('hStats').innerHTML=`<img class="art" src="img/coins_big.png" alt="">
-    <div class="t">Заработано · ${esc(R.label)}</div>
-    <div class="big">${money(total)}</div>${spent>0.004?`<div class="t" style="margin:-6px 0 10px;color:#ff9db5">Потрачено: −${money(spent)}</div>`:''}
-    <div class="mini"><div class="c"><div><span>Записей</span><b>${list.length}</b></div><img src="img/doc.png" alt=""></div><div class="div"></div><div class="c"><div><span>Раб. дней</span><b>${wd}</b></div><img src="img/cal_check.png" alt=""></div></div>
-    <div class="avg"><img class="i" src="img/brief.png" alt=""><div><div class="t">В среднем за рабочий день</div><b>${wd&&total?money(total/wd):'—'}</b></div><img class="tr" src="img/trend.png" alt=""></div>${(()=>{const hr=S.tm.on?hourly(R.from,R.to):null;return hr?`<div class="avg" style="margin-top:8px"><svg class="ico" viewBox="0 0 24 24" style="width:40px;height:40px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><div class="t">В среднем за час · ${fmtH(hr.hrs)}</div><b>${money(hr.rate)}</b></div></div>`:'';})()}`;
+    <div class="t">${esc(t('earned',R.label))}</div>
+    <div class="big">${money(total)}</div>${spent>0.004?`<div class="t" style="margin:-6px 0 10px;color:#ff9db5">${esc(t('spent',money(spent)))}</div>`:''}
+    <div class="mini"><div class="c"><div><span>${t('n_entries')}</span><b>${list.length}</b></div><img src="img/doc.png" alt=""></div><div class="div"></div><div class="c"><div><span>${t('n_wdays')}</span><b>${wd}</b></div><img src="img/cal_check.png" alt=""></div></div>
+    <div class="avg"><img class="i" src="img/brief.png" alt=""><div><div class="t">${t('avg_day')}</div><b>${wd&&total?money(total/wd):'—'}</b></div><img class="tr" src="img/trend.png" alt=""></div>${(()=>{const hr=S.tm.on?hourly(R.from,R.to):null;return hr?`<div class="avg" style="margin-top:8px"><svg class="ico" viewBox="0 0 24 24" style="width:40px;height:40px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><div class="t">${t('avg_hour',fmtH(hr.hrs))}</div><b>${money(hr.rate)}</b></div></div>`:'';})()}`;
   const rows=Object.keys(agg).map(id=>{const m=meta(id);return {id:id,name:m.name,amt:agg[id],ic:m.ic,ci:m.ci};}).filter(r=>Math.abs(r.amt)>0.004||r.id!=='rest');
   rows.sort((a,b)=>(a.id==='rest')-(b.id==='rest')||b.amt-a.amt);
   const tot2=net;
   $('hCats').innerHTML=rows.length?rows.map(r=>{
     const pc=tot2>0?r.amt/tot2*100:0, co=r.ci<0?['','#8a93c0','#c3c9e8']:COLORS[r.ci%COLORS.length];
     return `<div class="hbar"><img class="ci" src="${icon('h',r.ic)}" alt=""><div><div class="bar-top"><span>${esc(r.name)}</span><b>${money(r.amt)} · ${r2(pc)}%</b></div><div class="bar"><i style="width:${clamp(pc,2,100)}%;background:linear-gradient(90deg,${co[1]},${co[2]})"></i></div></div></div>`;
-  }).join(''):'<div class="empty">За этот период доходов нет</div>';
+  }).join(''):'<div class="empty">'+t('none_period')+'</div>';
   const items=list.map(e=>({k:'e',date:e.date,e:e})).concat(mvs.map(m=>({k:'m',date:m.date,m:m}))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   $('hList').innerHTML=items.length?items.map(it=>{
     if(it.k==='m'){const m=it.m,d=parseDs(m.date);
-      const txt=m.type==='spend'?esc(catName(m.from))+' → расход':esc(catName(m.from))+' → '+esc(catName(m.to));
-      return `<div class="ent ${m.type==='spend'?'sp':'mv'}"><div class="ent-top"><span class="muted">${dmy(m.date)}, ${WD[d.getDay()]}</span><span class="sp"></span><b>${m.type==='spend'?'−':''}${money(m.amt)}</b><button class="ent-del" data-id="${m.id}" data-k="m" aria-label="Удалить">✕</button></div><div class="ent-parts">${txt}</div></div>`;}
+      const txt=m.type==='spend'?esc(t('mv_spend_to',catName(m.from))):esc(catName(m.from))+' → '+esc(catName(m.to));
+      return `<div class="ent ${m.type==='spend'?'sp':'mv'}"><div class="ent-top"><span class="muted">${dmy(m.date)}, ${WD[d.getDay()]}</span><span class="sp"></span><b>${m.type==='spend'?'−':''}${money(m.amt)}</b><button class="ent-del" data-id="${m.id}" data-k="m" aria-label="Delete">✕</button></div><div class="ent-parts">${txt}</div></div>`;}
     const e=it.e, d=parseDs(e.date);
-    const parts=e.parts.map(p=>esc(catName(p.id,p.name))+' '+money(p.amt)).join(' · ')+(e.rest>0.004?' · Не распр. '+money(e.rest):'');
-    return `<div class="ent"><div class="ent-top"><span class="muted">${dmy(e.date)}, ${WD[d.getDay()]}${e.hrs?' · '+(e.tf||'')+'–'+(e.tt||'')+' ('+fmtH(e.hrs)+')':''}</span><span class="sp"></span><b>${money(e.total)}</b><button class="ent-del" data-id="${e.id}" aria-label="Удалить запись">✕</button></div><div class="ent-parts">${parts||'—'}</div></div>`;
-  }).join(''):'<div class="empty">Записей нет</div>';
+    const parts=e.parts.map(p=>esc(catName(p.id,p.name))+' '+money(p.amt)).join(' · ')+(e.rest>0.004?' · '+t('rest')+' '+money(e.rest):'');
+    return `<div class="ent"><div class="ent-top"><span class="muted">${dmy(e.date)}, ${WD[d.getDay()]}${e.hrs?' · '+(e.tf||'')+'–'+(e.tt||'')+' ('+fmtH(e.hrs)+')':''}</span><span class="sp"></span><b>${money(e.total)}</b><button class="ent-del" data-id="${e.id}" aria-label="Delete">✕</button></div><div class="ent-parts">${parts||'—'}</div></div>`;
+  }).join(''):'<div class="empty">'+t('none_rec')+'</div>';
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;H.mode=b.dataset.m;if(H.mode!=='all')H.ref=new Date();renderHistory();});
 $('pPrev').addEventListener('click',()=>shiftHist(-1));
@@ -642,27 +679,27 @@ $('pNext').addEventListener('click',()=>shiftHist(1));
 $('hList').addEventListener('click',e=>{
   const b=e.target.closest('.ent-del'); if(!b) return;
   if(b.dataset.k==='m'){const mv=S.moves.find(x=>x.id===b.dataset.id); if(!mv) return;
-    confirmSheet('Удалить перенос?',dmy(mv.date)+' · '+money(mv.amt)+'. Проценты пересчитаются.','Удалить',()=>{S.moves=S.moves.filter(x=>x.id!==mv.id);save();renderHistory();toast('Удалено');}); return;}
+    confirmSheet(t('del_mv_t'),t('del_mv_p',dmy(mv.date),money(mv.amt)),t('del_btn'),()=>{S.moves=S.moves.filter(x=>x.id!==mv.id);save();renderHistory();toast(t('deleted'));}); return;}
   const en=S.entries.find(x=>x.id===b.dataset.id); if(!en) return;
-  confirmSheet('Удалить запись?',dmy(en.date)+' · '+money(en.total)+'. Это нельзя отменить.','Удалить',()=>{
-    S.entries=S.entries.filter(x=>x.id!==en.id); save(); renderHistory(); renderSummary(); toast('Удалено');
+  confirmSheet(t('del_rec_t'),t('del_rec_p',dmy(en.date),money(en.total)),t('del_btn'),()=>{
+    S.entries=S.entries.filter(x=>x.id!==en.id); save(); renderHistory(); renderSummary(); toast(t('deleted'));
   });
 });
 
 /* ---------- настройки (черновик + кнопка «Сохранить») ---------- */
 let D=null, dirty=false;
-function openDraft(){D={cats:S.cats.map(c=>Object.assign({},c)),workDays:S.workDays.slice(),cur:S.cur,tm:Object.assign({},S.tm),removed:{}};setDirty(false);}
+function openDraft(){D={cats:S.cats.map(c=>Object.assign({},c)),workDays:S.workDays.slice(),cur:S.cur,lang:LANG,tm:Object.assign({},S.tm),removed:{}};setDirty(false);}
 function setDirty(v){dirty=v;$('saveSet').classList.toggle('dirty',v);}
 function renderSettings(){
   $('setCats').innerHTML=D.cats.map(c=>`<div class="set-cat" data-id="${c.id}">
     <img class="ci" src="${icon('s',c.ic)}" alt="">
-    <input class="nm" type="text" maxlength="40" value="${esc(c.name)}" aria-label="Название категории">
-    <span class="fw p"><input class="num pc" type="text" inputmode="decimal" placeholder="0" value="${fmtIn(c.pct)}" aria-label="Процент по умолчанию"></span>
-    <button class="x" aria-label="Удалить категорию"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;stroke-width:3"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
+    <input class="nm" type="text" maxlength="40" value="${esc(cn(c))}" aria-label="Category">
+    <span class="fw p"><input class="num pc" type="text" inputmode="decimal" placeholder="0" value="${fmtIn(c.pct)}" aria-label="%"></span>
+    <button class="x" aria-label="Delete"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;stroke-width:3"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
   updSetSum();
   $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${D.workDays.includes(d)?'on':''}">${WD[d]}</button>`).join('');
-  $('curSel').value=D.cur; $('curShow').textContent=D.cur;
-  $('tmTgl').classList.toggle('on',D.tm.on); $('tmFrom').value=D.tm.from; $('tmTo').value=D.tm.to; $('tmRow').style.opacity=D.tm.on?1:.4;
+  $('curSel').value=D.cur; $('curShow').textContent=curLabel(D.cur); $('langSel').value=D.lang; $('langShow').textContent=LNAMES[D.lang];
+  $('tmTgl').classList.toggle('on',D.tm.on); $('tmFrom').value=D.tm.from; $('tmTo').value=D.tm.to; $('tmFrom').dataset.ok=D.tm.from; $('tmTo').dataset.ok=D.tm.to; $('tmRow').style.opacity=D.tm.on?1:.4;
 }
 function updSetSum(){
   const sp=r2(D.cats.reduce((a,c)=>a+(Number(c.pct)||0),0)), bad=sp>100.004;
@@ -680,14 +717,14 @@ $('setCats').addEventListener('input',e=>{
 $('setCats').addEventListener('click',e=>{
   const b=e.target.closest('.x'); if(!b) return;
   const id=b.closest('.set-cat').dataset.id, c=D.cats.find(x=>x.id===id); if(!c) return;
-  if(D.cats.length<=1){toast('Нужна хотя бы одна категория');return;}
-  confirmSheet('Удалить категорию?','«'+c.name+'» исчезнет из списка, но останется в истории. Изменение применится после «Сохранить».','Удалить',()=>{
-    D.removed[id]={name:c.name,ic:c.ic,ci:c.ci}; D.cats=D.cats.filter(x=>x.id!==id); setDirty(true); renderSettings();
+  if(D.cats.length<=1){toast(t('min_cat'));return;}
+  confirmSheet(t('del_cat_t'),t('del_cat_p',cn(c)),t('del_btn'),()=>{
+    D.removed[id]={name:cn(c),ic:c.ic,ci:c.ci}; D.cats=D.cats.filter(x=>x.id!==id); setDirty(true); renderSettings();
   });
 });
 $('addCat').addEventListener('click',()=>{
   const used=D.cats.map(c=>c.ci); let ci=0; while(used.includes(ci)&&ci<COLORS.length) ci++; if(ci>=COLORS.length) ci=D.cats.length%COLORS.length;
-  D.cats.push({id:uid(),name:'Новая категория',pct:0,ic:'pie',ci:ci}); setDirty(true); renderSettings();
+  D.cats.push({id:uid(),name:t('new_cat'),pct:0,ic:'pie',ci:ci}); setDirty(true); renderSettings();
   const inputs=document.querySelectorAll('#setCats .nm'); const last=inputs[inputs.length-1]; if(last){last.focus();last.select();}
 });
 $('days').addEventListener('click',e=>{
@@ -695,16 +732,17 @@ $('days').addEventListener('click',e=>{
   D.workDays=D.workDays.includes(d)?D.workDays.filter(x=>x!==d):D.workDays.concat([d]); setDirty(true); renderSettings();
 });
 $('tmTgl').addEventListener('click',()=>{D.tm.on=!D.tm.on;setDirty(true);renderSettings();});
-$('tmFrom').addEventListener('input',e=>{if(e.target.value){D.tm.from=e.target.value;setDirty(true);}});
-$('tmTo').addEventListener('input',e=>{if(e.target.value){D.tm.to=e.target.value;setDirty(true);}});
-$('curSel').addEventListener('change',e=>{D.cur=e.target.value;$('curShow').textContent=D.cur;setDirty(true);});
+$('tmFrom').addEventListener('input',e=>{if(TOK(e.target.value)){D.tm.from=e.target.value;setDirty(true);}});
+$('tmTo').addEventListener('input',e=>{if(TOK(e.target.value)){D.tm.to=e.target.value;setDirty(true);}});
+$('curSel').addEventListener('change',e=>{D.cur=e.target.value;$('curShow').textContent=curLabel(D.cur);setDirty(true);});
+$('langSel').addEventListener('change',e=>{D.lang=e.target.value;$('langShow').textContent=LNAMES[D.lang];setDirty(true);});
 function commitSettings(){
   const sp=r2(D.cats.reduce((a,c)=>a+(Number(c.pct)||0),0));
-  if(sp>100.004){toast('Сумма процентов больше 100%');return false;}
-  D.cats.forEach(c=>{c.name=(c.name||'').trim()||'Без названия';});
+  if(sp>100.004){toast(t('pct_over'));return false;}
+  D.cats.forEach(c=>{c.name=(c.name||'').trim(); if(c.k&&c.name===t('c_'+c.k)) c.name=''; if(!c.name&&!c.k) c.name=t('noname');});
   Object.keys(D.removed).forEach(id=>{S.archive[id]=D.removed[id].name;S.am[id]={ic:D.removed[id].ic,ci:D.removed[id].ci};});
-  S.cats=D.cats.map(c=>Object.assign({},c)); S.workDays=D.workDays.slice(); S.cur=D.cur; S.tm=Object.assign({},D.tm);
-  save(); setDirty(false); D.removed={}; syncRows(); refreshCur(); plateReset(); toast('Сохранено'); return true;
+  S.cats=D.cats.map(c=>Object.assign({},c)); S.workDays=D.workDays.slice(); S.cur=D.cur; S.tm=Object.assign({},D.tm); const lc=S.lang!==D.lang; S.lang=D.lang; if(lc){setLang(S.lang);fillSelects();applyI18n();}
+  save(); setDirty(false); D.removed={}; syncRows(); refreshCur(); plateReset(); if(lc){renderSettings();renderRows();renderSummary();} toast(t('saved')); return true;
 }
 $('saveSet').addEventListener('click',commitSettings);
 $('exp').addEventListener('click',()=>{
@@ -720,9 +758,9 @@ $('impFile').addEventListener('change',e=>{
   const rd=new FileReader();
   rd.onload=()=>{
     let o=null; try{o=JSON.parse(rd.result);}catch(err){}
-    if(!o||!Array.isArray(o.cats)||!Array.isArray(o.entries)){toast('Файл не подходит');return;}
-    confirmSheet('Загрузить копию?','Текущие данные ('+S.entries.length+' записей) будут заменены данными из файла ('+o.entries.length+' записей).','Заменить',()=>{
-      S=Object.assign({cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'Лари'},o); load(); save(); initRows(); renderAll(); toast('Копия загружена');
+    if(!o||!Array.isArray(o.cats)||!Array.isArray(o.entries)){toast(t('bad_file'));return;}
+    confirmSheet(t('load_t'),t('load_p',S.entries.length,o.entries.length),t('replace'),()=>{
+      S=Object.assign({cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'GEL',lang:S.lang},o); load(); setLang(S.lang||detectLang()); fillSelects(); applyI18n(); save(); initRows(); renderAll(); toast(t('copy_loaded'));
     });
   };
   rd.readAsText(f);
@@ -742,7 +780,7 @@ function show(name){
 }
 function go(name){
   if(cur==='settings'&&name!=='settings'&&dirty){
-    confirmSheet('Сохранить изменения?','В настройках есть несохранённые изменения.','Сохранить',()=>{if(commitSettings())show(name);},'Не сохранять',()=>show(name));
+    confirmSheet(t('unsaved_t'),t('unsaved_p'),t('save'),()=>{if(commitSettings())show(name);},t('dont_save'),()=>show(name));
     return;
   }
   show(name);
@@ -751,8 +789,13 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)g
 function renderAll(){dirty=false;refreshCur();plateReset();$('dateTxt').textContent=dmy($('date').value||todayStr());show(cur);}
 
 /* ---------- старт ---------- */
-load(); save();
-$('curSel').innerHTML=$('curSel2').innerHTML=CURS.map(c=>`<option>${c}</option>`).join('');
+function fillSelects(){
+  const o=CODES.map(c=>`<option value="${c}">${esc(curOptText(c))}</option>`).join('');
+  $('curSel').innerHTML=o; $('curSel2').innerHTML=o;
+  $('langSel').innerHTML=LANGS.map(l=>`<option value="${l}">${LNAMES[l]}</option>`).join('');
+  $('curSel').value=S.cur; $('curSel2').value=S.cur; $('langSel').value=LANG;
+}
+load(); if(!S.lang) S.lang=detectLang(); setLang(S.lang); save(); fillSelects(); applyI18n();
 $('date').value=todayStr(); $('dateTxt').textContent=dmy(todayStr());
 initRows(); renderRows(); renderSummary(); refreshCur(); plateReset();
 applyTheme();

@@ -1,16 +1,31 @@
 {
-  "name": "mat.chast",
-  "short_name": "mat.chast",
-  "description": "Распределение дохода по категориям",
+  "name": "Dohodly: Income & Budget",
+  "short_name": "Dohodly",
+  "description": "Income & budget planner: split income by category",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#dfe8f3",
-  "theme_color": "#3a6ea5",
+  "background_color": "#050b24",
+  "theme_color": "#050b24",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
