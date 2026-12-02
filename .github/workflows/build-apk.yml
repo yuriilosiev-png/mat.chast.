@@ -4,6 +4,7 @@ on:
     branches: [ main ]
     paths:
       - 'index.html'
+      - 'img/**'
       - 'app/**'
       - 'build.gradle'
       - 'gradle.properties'
@@ -72,6 +73,7 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           cp index.html app/src/main/assets/index.html
+          cp -r img app/src/main/assets/img
 
       - name: Build APK
         run: gradle assembleRelease --no-daemon
