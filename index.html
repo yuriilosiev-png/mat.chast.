@@ -139,6 +139,28 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
 .ent-del{width:34px;height:34px;border-radius:50%;color:var(--danger);font-size:15px;font-weight:800;background:rgba(255,61,110,.12);border:1.5px solid rgba(255,61,110,.6)}
 .ent-parts{font-size:13px;color:var(--muted);margin-top:3px}
 .empty{padding:16px 6px;text-align:center;color:var(--muted)}
+/* часы */
+.hrs{display:flex;align-items:center;gap:8px;margin-top:12px;padding:8px 10px;border-radius:16px;background:rgba(30,45,130,.4);border:1px solid rgba(110,150,255,.4);font-size:14px;color:#c2cdf5;flex-wrap:nowrap}
+.hrs.skip{opacity:.5}
+.hrs input::-webkit-calendar-picker-indicator,.tmrow input::-webkit-calendar-picker-indicator{display:none}
+.hrs input{width:78px;height:36px;border-radius:11px;padding:0 6px;background:rgba(10,20,70,.6);border:1.5px solid rgba(120,160,255,.6);font-weight:800;font-size:16px;text-align:center;outline:none;color:#fff;min-width:0;padding:0}
+.hrs b{margin-left:auto;color:#6dff86;font-size:16px;white-space:nowrap}
+.hrs button{width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,61,110,.6);color:#ff4d82;font-weight:800;font-size:13px;flex:none}
+.hrs .ico{width:22px;height:22px;color:#7fd0ff}
+.tgl{position:relative;width:54px;height:30px;border-radius:15px;background:rgba(80,90,150,.5);border:1.5px solid rgba(150,170,255,.5);margin-left:auto;flex:none;transition:.2s}
+.tgl::after{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#cfd8ff;transition:.2s}
+.tgl.on{background:rgba(30,200,130,.45);border-color:#35f0a0;box-shadow:0 0 12px rgba(53,240,160,.6)}
+.tgl.on::after{left:26px;background:#fff}
+.tmrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;color:#c7d2fa}
+.tmrow input{width:100px;height:42px;border-radius:14px;padding:0 8px;background:rgba(30,45,130,.6);border:1.5px solid rgba(120,160,255,.55);font-size:18px;font-weight:800;text-align:center;outline:none;color:#fff}
+.hseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
+.hseg button{height:38px;border-radius:13px;font-weight:800;font-size:14px;color:#b7c4ee;background:rgba(255,255,255,.05);border:1px solid rgba(120,150,255,.25)}
+.hseg button.on{color:#fff;background:rgba(30,90,255,.45);border:1.5px solid #3aa6ff;box-shadow:0 0 12px rgba(50,150,255,.6)}
+.hnow{font-size:34px;font-weight:800;margin:10px 0 2px}
+.chg{font-size:15px;font-weight:800}.chg.up{color:#6dff86}.chg.dn{color:#ff8aa5}
+.hrow{display:grid;grid-template-columns:58px 1fr 92px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.hrow .bar{margin:0}.hrow b{text-align:right;font-size:13px;white-space:nowrap}
+.hrow small{display:block;font-weight:800;font-size:11px}
 /* перенос */
 .mvbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;border-radius:24px;margin-top:12px;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(90deg,#7a24ff,#2f7bff 60%,#1ea0ff);box-shadow:0 0 16px rgba(90,100,255,.55),inset 0 0 0 1px rgba(255,255,255,.3)}
 .mvf{display:grid;gap:10px;margin:0 0 14px}
@@ -223,7 +245,8 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
       <div><input id="total" class="total-in" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><div class="tot-lbl"><b id="curLbl"></b>Общий доход</div></div>
       <div class="div"></div>
       <div class="ready"><img src="img/chart_green.png" alt=""><span>Готов к<br>распределению</span></div>
-    </div>
+ </div>
+    <div class="hrs" id="hrsBox"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>с</span><input id="tFrom" type="time"><span>до</span><input id="tTo" type="time"><b id="hrsVal"></b><button id="hrsOff" aria-label="Без часов">✕</button></div>
   </div>
   <div class="card c-green">
     <h2><img src="img/pie.png" alt="">Распределение<img class="r" src="img/gear_light.png" alt="" style="width:28px;height:28px"></h2>
@@ -246,6 +269,9 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
   </div>
   <div class="pager" id="pager"><button id="pPrev" aria-label="Назад"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><span class="lbl"><img src="img/pill_cal.png" alt=""><span id="pLbl"></span></span><button id="pNext" aria-label="Вперёд"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></div>
   <div class="card c-green earn" id="hStats"></div>
+  <div class="card c-green" id="hourCard"><h2 style="font-size:19px"><svg class="ico" viewBox="0 0 24 24" style="width:30px;height:30px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Заработок в час</h2>
+    <div class="hseg" id="hseg"><button data-k="w" class="on">Недели</button><button data-k="m">Месяцы</button><button data-k="q">Кварталы</button></div>
+    <div id="hHour"></div></div>
   <div class="card"><h2><img src="img/h_pie.png" alt="">По категориям<img class="r barbtn" src="img/h_barbtn.png" alt=""></h2><div id="hCats"></div><button class="mvbtn" id="mvBtn"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px;stroke-width:2.5"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>Снять / переложить</button></div>
   <div class="card c-green"><h2 style="font-size:17px">Записи</h2><div id="hList"></div></div>
 </section>
@@ -269,6 +295,11 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
     <h2 style="font-size:19px"><img src="img/s_cal.png" alt="">Рабочие дни</h2>
     <div class="days" id="days"></div>
     <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Нужны для среднего дохода за рабочий день.</div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:19px"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Учёт часов<button class="tgl" id="tmTgl" aria-label="Включить учёт часов"></button></h2>
+    <div class="tmrow" id="tmRow"><span>Начало</span><input id="tmFrom" type="time"><span>Конец</span><input id="tmTo" type="time"></div>
+    <div class="note"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Время по умолчанию; при записи дохода его можно изменить для конкретного дня.</div>
   </div>
   <div class="card c-green">
     <div class="currow"><img src="img/s_coins.png" alt=""><span class="t">Валюта (подпись)</span>
@@ -313,13 +344,17 @@ const COLORS=[ // [цвет, градиент-от, градиент-до]
  ['#ffe14d','#ffc400','#fff27a'],['#ff6b6b','#ff3d3d','#ff9a8a']];
 const IMGPFX={i:'i_',s:'s_',h:'h_'};
 const KNOWN_IC=['food','home','market','tools','car'];
-let S={cats:[],archive:{},am:{},entries:[],moves:[],workDays:[1,2,3,4,5],cur:'Лари'};
+let S={cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'Лари'};
 function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function load(){
   try{const r=localStorage.getItem(LS); if(r){const o=JSON.parse(r); if(o&&typeof o==='object') S=Object.assign(S,o);}}catch(e){}
   if(!Array.isArray(S.cats)||!S.cats.length) S.cats=DEF_CATS.map(d=>({id:uid(),name:d[0],pct:0,ic:d[1],ci:d[2]}));
   if(!Array.isArray(S.entries)) S.entries=[];
   if(!Array.isArray(S.moves)) S.moves=[];
+  if(!S.tm||typeof S.tm!=='object') S.tm={on:true,from:'09:00',to:'18:00'};
+  if(!/^\d\d:\d\d$/.test(S.tm.from||'')) S.tm.from='09:00';
+  if(!/^\d\d:\d\d$/.test(S.tm.to||'')) S.tm.to='18:00';
+  S.tm.on=S.tm.on!==false;
   if(!S.archive||typeof S.archive!=='object') S.archive={};
   if(!S.am||typeof S.am!=='object') S.am={};
   if(!Array.isArray(S.workDays)) S.workDays=[1,2,3,4,5];
@@ -376,6 +411,57 @@ function refreshCur(){
   $('curLbl').textContent=S.cur; $('curPill').textContent=S.cur; $('curHead').textContent='Сумма ('+S.cur+')';
   $('curSel2').value=S.cur;
 }
+
+/* ---------- часы ---------- */
+function hrsBetween(a,b){const p=a.split(':').map(Number),q=b.split(':').map(Number);if(p.length<2||q.length<2||p.some(isNaN)||q.some(isNaN))return 0;let d=(q[0]*60+q[1])-(p[0]*60+p[1]);if(d<=0)d+=1440;return d/60;}
+function fmtH(h){return NF.format(r2(h))+' ч';}
+let NOH=false;
+function plateRefresh(){
+  $('hrsBox').style.display=S.tm.on?'':'none';
+  $('hrsBox').classList.toggle('skip',NOH);
+  $('hrsVal').textContent=NOH?'без часов':fmtH(hrsBetween($('tFrom').value,$('tTo').value));
+  $('hrsOff').textContent=NOH?'↺':'✕';
+}
+function plateReset(){$('tFrom').value=S.tm.from;$('tTo').value=S.tm.to;NOH=false;plateRefresh();}
+['tFrom','tTo'].forEach(id=>$(id).addEventListener('input',plateRefresh));
+$('hrsOff').addEventListener('click',()=>{NOH=!NOH;plateRefresh();});
+function hourly(from,to){
+  let inc=0,h=0;
+  S.entries.forEach(e=>{if(e.hrs>0&&e.date>=from&&e.date<=to){inc+=e.total;h+=e.hrs;}});
+  return h>0?{rate:inc/h,hrs:h,inc:inc}:null;
+}
+function periods(kind,n){
+  const t=new Date(),out=[];
+  for(let i=n-1;i>=0;i--){
+    let a,b,l;
+    if(kind==='w'){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate());const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd-7*i);a=d;b=new Date(d.getFullYear(),d.getMonth(),d.getDate()+6);l=pad(a.getDate())+'.'+pad(a.getMonth()+1);}
+    else if(kind==='m'){a=new Date(t.getFullYear(),t.getMonth()-i,1);b=new Date(a.getFullYear(),a.getMonth()+1,0);l=MONTHS[a.getMonth()].slice(0,3)+' '+String(a.getFullYear()).slice(2);}
+    else{const q=Math.floor(t.getMonth()/3)-i;a=new Date(t.getFullYear(),q*3,1);b=new Date(a.getFullYear(),a.getMonth()+3,0);l=(Math.floor(a.getMonth()/3)+1)+' кв. '+String(a.getFullYear()).slice(2);}
+    out.push({from:ds(a),to:ds(b),label:l});
+  }
+  return out;
+}
+let HK='w';
+function renderHour(){
+  $('hourCard').style.display=S.tm.on?'':'none'; if(!S.tm.on) return;
+  document.querySelectorAll('#hseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===HK));
+  const ps=periods(HK,8).map(p=>Object.assign(p,{r:hourly(p.from,p.to)}));
+  if(!ps.some(p=>p.r)){$('hHour').innerHTML='<div class="empty">Пока нет записей с часами. Включите часы и записывайте доход.</div>';return;}
+  let li=ps.length-1; while(li>=0&&!ps[li].r) li--;
+  let pi=li-1; while(pi>=0&&!ps[pi].r) pi--;
+  const cur=ps[li], prev=pi>=0?ps[pi]:null;
+  let chg='';
+  if(prev){const d=(cur.r.rate/prev.r.rate-1)*100;chg=`<span class="chg ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${NF.format(Math.abs(r2(d)))}% к прошлому периоду</span>`;}
+  const mx=Math.max.apply(null,ps.map(p=>p.r?p.r.rate:0));
+  let html=`<div class="hnow">${money(cur.r.rate)}/ч</div><div>${chg||'<span class="muted">Пока один период — сравнивать не с чем</span>'}</div><div style="margin-top:10px">`;
+  ps.forEach((p,i)=>{
+    let c='';
+    if(p.r){let j=i-1;while(j>=0&&!ps[j].r)j--;if(j>=0){const d=(p.r.rate/ps[j].r.rate-1)*100;c=`<small class="chg ${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${NF.format(Math.abs(r2(d)))}%</small>`;}}
+    html+=`<div class="hrow"><span class="muted">${p.label}</span><div class="bar"><i style="width:${p.r?clamp(p.r.rate/mx*100,3,100):0}%;background:linear-gradient(90deg,#14b8ff,#35f0a0)"></i></div><b>${p.r?money(p.r.rate):'—'}${c}</b></div>`;
+  });
+  $('hHour').innerHTML=html+'</div>';
+}
+$('hseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){HK=b.dataset.k;renderHour();}});
 
 /* ---------- экран ввода ---------- */
 let IN={total:0,rows:{}};
@@ -453,9 +539,11 @@ $('saveBtn').addEventListener('click',()=>{
   const s=sums(); if(!(IN.total>0)||s.rest<-0.004) return;
   const date=$('date').value||todayStr();
   const parts=S.cats.map(c=>({id:c.id,name:c.name,amt:IN.rows[c.id].amt})).filter(p=>p.amt>0);
-  S.entries.push({id:uid(),date:date,total:r2(IN.total),parts:parts,rest:s.rest>0.004?s.rest:0});
+  const en={id:uid(),date:date,total:r2(IN.total),parts:parts,rest:s.rest>0.004?s.rest:0};
+  if(S.tm.on&&!NOH){const h=hrsBetween($('tFrom').value,$('tTo').value); if(h>0){en.hrs=r2(h);en.tf=$('tFrom').value;en.tt=$('tTo').value;}}
+  S.entries.push(en);
   save();
-  IN.total=0; $('total').value=''; initRows(); renderRows(); renderSummary();
+  IN.total=0; $('total').value=''; initRows(); renderRows(); renderSummary(); plateReset();
   toast('Записано');
 });
 $('date').addEventListener('input',()=>{$('dateTxt').textContent=dmy($('date').value||todayStr());});
@@ -523,13 +611,14 @@ function renderHistory(){
     const from=R.from>first?R.from:first, to=R.to<todayStr()?R.to:todayStr();
     wd=countWork(from,to);
   }
+  renderHour();
   const mvs=S.moves.filter(m=>m.date>=R.from&&m.date<=R.to);
   const agg=aggregate(R.from,R.to), spent=mvs.reduce((a,m)=>a+(m.type==='spend'?m.amt:0),0), net=total-spent;
   $('hStats').innerHTML=`<img class="art" src="img/coins_big.png" alt="">
     <div class="t">Заработано · ${esc(R.label)}</div>
     <div class="big">${money(total)}</div>${spent>0.004?`<div class="t" style="margin:-6px 0 10px;color:#ff9db5">Потрачено: −${money(spent)}</div>`:''}
     <div class="mini"><div class="c"><div><span>Записей</span><b>${list.length}</b></div><img src="img/doc.png" alt=""></div><div class="div"></div><div class="c"><div><span>Раб. дней</span><b>${wd}</b></div><img src="img/cal_check.png" alt=""></div></div>
-    <div class="avg"><img class="i" src="img/brief.png" alt=""><div><div class="t">В среднем за рабочий день</div><b>${wd&&total?money(total/wd):'—'}</b></div><img class="tr" src="img/trend.png" alt=""></div>`;
+    <div class="avg"><img class="i" src="img/brief.png" alt=""><div><div class="t">В среднем за рабочий день</div><b>${wd&&total?money(total/wd):'—'}</b></div><img class="tr" src="img/trend.png" alt=""></div>${(()=>{const hr=S.tm.on?hourly(R.from,R.to):null;return hr?`<div class="avg" style="margin-top:8px"><svg class="ico" viewBox="0 0 24 24" style="width:40px;height:40px;color:#7fd0ff"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><div class="t">В среднем за час · ${fmtH(hr.hrs)}</div><b>${money(hr.rate)}</b></div></div>`:'';})()}`;
   const rows=Object.keys(agg).map(id=>{const m=meta(id);return {id:id,name:m.name,amt:agg[id],ic:m.ic,ci:m.ci};}).filter(r=>Math.abs(r.amt)>0.004||r.id!=='rest');
   rows.sort((a,b)=>(a.id==='rest')-(b.id==='rest')||b.amt-a.amt);
   const tot2=net;
@@ -544,7 +633,7 @@ function renderHistory(){
       return `<div class="ent ${m.type==='spend'?'sp':'mv'}"><div class="ent-top"><span class="muted">${dmy(m.date)}, ${WD[d.getDay()]}</span><span class="sp"></span><b>${m.type==='spend'?'−':''}${money(m.amt)}</b><button class="ent-del" data-id="${m.id}" data-k="m" aria-label="Удалить">✕</button></div><div class="ent-parts">${txt}</div></div>`;}
     const e=it.e, d=parseDs(e.date);
     const parts=e.parts.map(p=>esc(catName(p.id,p.name))+' '+money(p.amt)).join(' · ')+(e.rest>0.004?' · Не распр. '+money(e.rest):'');
-    return `<div class="ent"><div class="ent-top"><span class="muted">${dmy(e.date)}, ${WD[d.getDay()]}</span><span class="sp"></span><b>${money(e.total)}</b><button class="ent-del" data-id="${e.id}" aria-label="Удалить запись">✕</button></div><div class="ent-parts">${parts||'—'}</div></div>`;
+    return `<div class="ent"><div class="ent-top"><span class="muted">${dmy(e.date)}, ${WD[d.getDay()]}${e.hrs?' · '+(e.tf||'')+'–'+(e.tt||'')+' ('+fmtH(e.hrs)+')':''}</span><span class="sp"></span><b>${money(e.total)}</b><button class="ent-del" data-id="${e.id}" aria-label="Удалить запись">✕</button></div><div class="ent-parts">${parts||'—'}</div></div>`;
   }).join(''):'<div class="empty">Записей нет</div>';
 }
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;H.mode=b.dataset.m;if(H.mode!=='all')H.ref=new Date();renderHistory();});
@@ -562,7 +651,7 @@ $('hList').addEventListener('click',e=>{
 
 /* ---------- настройки (черновик + кнопка «Сохранить») ---------- */
 let D=null, dirty=false;
-function openDraft(){D={cats:S.cats.map(c=>Object.assign({},c)),workDays:S.workDays.slice(),cur:S.cur,removed:{}};setDirty(false);}
+function openDraft(){D={cats:S.cats.map(c=>Object.assign({},c)),workDays:S.workDays.slice(),cur:S.cur,tm:Object.assign({},S.tm),removed:{}};setDirty(false);}
 function setDirty(v){dirty=v;$('saveSet').classList.toggle('dirty',v);}
 function renderSettings(){
   $('setCats').innerHTML=D.cats.map(c=>`<div class="set-cat" data-id="${c.id}">
@@ -573,6 +662,7 @@ function renderSettings(){
   updSetSum();
   $('days').innerHTML=[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${D.workDays.includes(d)?'on':''}">${WD[d]}</button>`).join('');
   $('curSel').value=D.cur; $('curShow').textContent=D.cur;
+  $('tmTgl').classList.toggle('on',D.tm.on); $('tmFrom').value=D.tm.from; $('tmTo').value=D.tm.to; $('tmRow').style.opacity=D.tm.on?1:.4;
 }
 function updSetSum(){
   const sp=r2(D.cats.reduce((a,c)=>a+(Number(c.pct)||0),0)), bad=sp>100.004;
@@ -604,14 +694,17 @@ $('days').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return; const d=Number(b.dataset.d);
   D.workDays=D.workDays.includes(d)?D.workDays.filter(x=>x!==d):D.workDays.concat([d]); setDirty(true); renderSettings();
 });
+$('tmTgl').addEventListener('click',()=>{D.tm.on=!D.tm.on;setDirty(true);renderSettings();});
+$('tmFrom').addEventListener('input',e=>{if(e.target.value){D.tm.from=e.target.value;setDirty(true);}});
+$('tmTo').addEventListener('input',e=>{if(e.target.value){D.tm.to=e.target.value;setDirty(true);}});
 $('curSel').addEventListener('change',e=>{D.cur=e.target.value;$('curShow').textContent=D.cur;setDirty(true);});
 function commitSettings(){
   const sp=r2(D.cats.reduce((a,c)=>a+(Number(c.pct)||0),0));
   if(sp>100.004){toast('Сумма процентов больше 100%');return false;}
   D.cats.forEach(c=>{c.name=(c.name||'').trim()||'Без названия';});
   Object.keys(D.removed).forEach(id=>{S.archive[id]=D.removed[id].name;S.am[id]={ic:D.removed[id].ic,ci:D.removed[id].ci};});
-  S.cats=D.cats.map(c=>Object.assign({},c)); S.workDays=D.workDays.slice(); S.cur=D.cur;
-  save(); setDirty(false); D.removed={}; syncRows(); refreshCur(); toast('Сохранено'); return true;
+  S.cats=D.cats.map(c=>Object.assign({},c)); S.workDays=D.workDays.slice(); S.cur=D.cur; S.tm=Object.assign({},D.tm);
+  save(); setDirty(false); D.removed={}; syncRows(); refreshCur(); plateReset(); toast('Сохранено'); return true;
 }
 $('saveSet').addEventListener('click',commitSettings);
 $('exp').addEventListener('click',()=>{
@@ -629,7 +722,7 @@ $('impFile').addEventListener('change',e=>{
     let o=null; try{o=JSON.parse(rd.result);}catch(err){}
     if(!o||!Array.isArray(o.cats)||!Array.isArray(o.entries)){toast('Файл не подходит');return;}
     confirmSheet('Загрузить копию?','Текущие данные ('+S.entries.length+' записей) будут заменены данными из файла ('+o.entries.length+' записей).','Заменить',()=>{
-      S=Object.assign({cats:[],archive:{},am:{},entries:[],moves:[],workDays:[1,2,3,4,5],cur:'Лари'},o); load(); save(); initRows(); renderAll(); toast('Копия загружена');
+      S=Object.assign({cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'Лари'},o); load(); save(); initRows(); renderAll(); toast('Копия загружена');
     });
   };
   rd.readAsText(f);
@@ -655,13 +748,13 @@ function go(name){
   show(name);
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.s);});
-function renderAll(){dirty=false;refreshCur();$('dateTxt').textContent=dmy($('date').value||todayStr());show(cur);}
+function renderAll(){dirty=false;refreshCur();plateReset();$('dateTxt').textContent=dmy($('date').value||todayStr());show(cur);}
 
 /* ---------- старт ---------- */
 load(); save();
 $('curSel').innerHTML=$('curSel2').innerHTML=CURS.map(c=>`<option>${c}</option>`).join('');
 $('date').value=todayStr(); $('dateTxt').textContent=dmy(todayStr());
-initRows(); renderRows(); renderSummary(); refreshCur();
+initRows(); renderRows(); renderSummary(); refreshCur(); plateReset();
 applyTheme();
 try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persist();}catch(e){}
 if('serviceWorker' in navigator&&!window.MatChastNative){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
