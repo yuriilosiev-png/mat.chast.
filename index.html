@@ -250,6 +250,14 @@ function applyTheme(name){
   root.setProperty('--surface',`hsl(${avgHue},${sCap}%,${clamp(bgL+lerp(-6,9,d),8,96)}%)`);
   root.setProperty('--surface2',`hsl(${avgHue},${sCap}%,${clamp(bgL+lerp(-11,14,d),8,96)}%)`);
   root.setProperty('--line',`hsl(${avgHue},${sCap}%,${clamp(bgL+lerp(-17,20,d),8,96)}%)`);
+  // в APK: статус-бар и навигационная панель в цвет экрана (верх градиента и нижнее меню)
+  try{
+    if(window.MatChastNative&&MatChastNative.setBars){
+      const hex=c=>'#'+c.map(v=>pad(v.toString(16))).join('');
+      const tabRgb=hslToRgb(avgHue,sCap,clamp(bgL+lerp(-6,9,d),8,96));
+      MatChastNative.setBars(hex(A),hex(tabRgb));
+    }
+  }catch(e){}
 }
 
 /* ---------- экран ввода ---------- */
@@ -439,8 +447,10 @@ $('days').addEventListener('click',e=>{
 });
 $('curIn').addEventListener('input',e=>{S.cur=e.target.value.trim();save();});
 $('exp').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='mat-chast-'+todayStr()+'.json';
+  const json=JSON.stringify(S,null,1), fname='mat-chast-'+todayStr()+'.json';
+  if(window.MatChastNative&&MatChastNative.saveFile){MatChastNative.saveFile(fname,json);return;} // в APK: системный выбор места
+  const blob=new Blob([json],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname;
   document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 });
 $('imp').addEventListener('click',()=>$('impFile').click());
@@ -480,7 +490,7 @@ $('curLbl').textContent=S.cur;
 applyTheme('input');
 $('curIn').addEventListener('input',()=>{$('curLbl').textContent=S.cur;});
 try{if(navigator.storage&&navigator.storage.persist) navigator.storage.persist();}catch(e){}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+if('serviceWorker' in navigator&&!window.MatChastNative){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 </body>
 </html>

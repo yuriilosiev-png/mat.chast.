@@ -1,0 +1,7 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+# веб-часть копируется в assets при сборке (см. workflow)
+app/src/main/assets/

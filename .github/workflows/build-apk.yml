@@ -1,0 +1,96 @@
+name: Build APK
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'index.html'
+      - 'app/**'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - 'settings.gradle'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # нужно, чтобы выложить APK в Releases
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Ловим синтаксическую ошибку в JS ещё до сборки
+      - name: Check JS syntax of index.html
+        run: |
+          python3 - <<'PY'
+          import re
+          c = open('index.html', encoding='utf-8').read()
+          blocks = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', c, re.S)
+          open('/tmp/inline.js', 'w', encoding='utf-8').write('\n;\n'.join(blocks))
+          print('inline scripts:', len(blocks))
+          PY
+          node --check /tmp/inline.js
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK platform 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle', 'app/build.gradle', 'settings.gradle', 'gradle.properties') }}
+          restore-keys: gradle-
+
+      - name: Install Gradle 8.11.1
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-8.11.1-bin.zip -O /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /opt/gradle
+          echo "/opt/gradle/gradle-8.11.1/bin" >> $GITHUB_PATH
+
+      # Веб-часть кладём внутрь APK: приложение работает офлайн
+      - name: Bundle web app into assets
+        run: |
+          mkdir -p app/src/main/assets
+          cp index.html app/src/main/assets/index.html
+
+      - name: Build APK
+        run: gradle assembleRelease --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mat-chast-APK
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      # APK выкладываем в Releases: оттуда его можно скачать прямо на телефоне
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/mat-chast.apk"
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest "$RUNNER_TEMP/mat-chast.apk" \
+            --target "$GITHUB_SHA" --title "mat.chast APK" \
+            --notes "Сборка из коммита ${GITHUB_SHA::7}. Скачайте mat-chast.apk и установите; новая версия ставится поверх старой, данные сохраняются."
