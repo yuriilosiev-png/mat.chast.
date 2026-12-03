@@ -773,7 +773,7 @@ $('impFile').addEventListener('change',e=>{
     let o=null; try{o=JSON.parse(rd.result);}catch(err){}
     if(!o||!Array.isArray(o.cats)||!Array.isArray(o.entries)){toast(t('bad_file'));return;}
     confirmSheet(t('load_t'),t('load_p',S.entries.length,o.entries.length),t('replace'),()=>{
-      S=Object.assign({cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'GEL',lang:S.lang},o); load(); setLang(S.lang||detectLang()); fillSelects(); applyI18n(); save(); initRows(); renderAll(); toast(t('copy_loaded'));
+      S=Object.assign({cats:[],archive:{},am:{},entries:[],moves:[],tm:{on:true,from:'09:00',to:'18:00'},workDays:[1,2,3,4,5],cur:'GEL',lang:S.lang},o); save(); load(); setLang(S.lang||detectLang()); fillSelects(); applyI18n(); save(); initRows(); renderAll(); toast(t('copy_loaded'));
     });
   };
   rd.readAsText(f);
