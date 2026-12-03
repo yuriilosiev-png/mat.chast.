@@ -1,10 +1,11 @@
-name: Build APK
+name: Build APK + AAB
 on:
   push:
     branches: [ main ]
     paths:
       - 'index.html'
       - 'img/**'
+      - 'privacy-policy.html'
       - 'app/**'
       - 'build.gradle'
       - 'gradle.properties'
@@ -75,24 +76,80 @@ jobs:
           cp index.html app/src/main/assets/index.html
           cp -r img app/src/main/assets/img
 
-      - name: Build APK
-        run: gradle assembleRelease --no-daemon
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
 
-      - name: Upload APK
+      # Ключ подписи хранится в секрете только в зашифрованном виде
+      - name: Check signing secrets
+        id: ks
+        env:
+          KEYSTORE_ENC: ${{ secrets.KEYSTORE_ENC }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_ENC" ] && [ -n "$STORE_PASSWORD" ]; then
+            echo "has=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Секреты подписи не заданы — собран только debug APK"
+          fi
+
+      - name: Decrypt keystore
+        if: steps.ks.outputs.has == 'true'
+        env:
+          KEYSTORE_ENC: ${{ secrets.KEYSTORE_ENC }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: |
+          printf '%s' "$KEYSTORE_ENC" | sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z//g; s/-----[A-Z]+-----//g' | tr -d ' \r\n\t' | base64 -d > "$RUNNER_TEMP/ks.enc"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:STORE_PASSWORD \
+            -in "$RUNNER_TEMP/ks.enc" -out "$RUNNER_TEMP/release.jks"
+          rm -f "$RUNNER_TEMP/ks.enc"
+
+      - name: Build release APK + AAB
+        if: steps.ks.outputs.has == 'true'
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          KEY_ALIAS: dohodly
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: gradle assembleRelease bundleRelease --no-daemon
+
+      - name: Remove keystore
+        if: always()
+        run: shred -u "$RUNNER_TEMP/release.jks" 2>/dev/null || rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: dohodly-APK
+          name: Dohodly-debug-APK
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      # Debug-APK выкладываем в Releases: оттуда его можно скачать прямо на телефоне
+      - name: Publish debug APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/dohodly-debug.apk"
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest "$RUNNER_TEMP/dohodly-debug.apk" \
+            --target "$GITHUB_SHA" --title "Dohodly debug APK" \
+            --notes "Тестовая сборка (debug, пакет com.losiev.dohodly.debug, тестовая реклама), коммит ${GITHUB_SHA::7}."
+
+      - name: Upload release APK
+        if: steps.ks.outputs.has == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dohodly-APK
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
 
-      # APK выкладываем в Releases: оттуда его можно скачать прямо на телефоне
-      - name: Publish APK to Releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/dohodly.apk"
-          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest "$RUNNER_TEMP/dohodly.apk" \
-            --target "$GITHUB_SHA" --title "Dohodly APK" \
-            --notes "Сборка из коммита ${GITHUB_SHA::7}. Скачайте dohodly.apk и установите; новая версия ставится поверх старой, данные сохраняются."
+      - name: Upload release AAB
+        if: steps.ks.outputs.has == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dohodly-AAB
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 30

@@ -7,16 +7,26 @@ android {
     defaultConfig {
         applicationId "com.losiev.dohodly"
         minSdkVersion 24
-        // Личное приложение без публикации: targetSdk 34, чтобы системные панели не наезжали на экран
-        targetSdkVersion 34
+        targetSdkVersion 36
+        // При каждом релизе в Play: versionCode +1 (иначе Play не примет файл)
         versionCode 1
         versionName "1.0.0"
     }
 
+    buildFeatures {
+        buildConfig true
+    }
+
     signingConfigs {
-        // Постоянный ключ: новая версия ставится поверх старой, данные не теряются.
-        // Ключ публичный, приложение личное и в Google Play не выкладывается.
-        main {
+        release {
+            // Всё приходит из переменных окружения CI (секреты GitHub). В репозитории паролей нет.
+            storeFile file(System.getenv("KEYSTORE_PATH") ?: "release.jks")
+            storePassword System.getenv("STORE_PASSWORD")
+            keyAlias System.getenv("KEY_ALIAS") ?: "dohodly"
+            keyPassword System.getenv("KEY_PASSWORD")
+        }
+        debug {
+            // Постоянный публичный ключ для тестовых сборок: новая debug-версия ставится поверх старой
             storeFile file("debug.keystore")
             storePassword "android"
             keyAlias "androiddebugkey"
@@ -24,10 +34,32 @@ android {
         }
     }
 
+    // ------- AdMob -------
+    // Пока стоят ТЕСТОВЫЕ идентификаторы Google. Когда заведём аккаунт AdMob, заменить на свои
+    // (APP_ID вида ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY, блоки вида ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ).
+    def ADMOB_APP_ID = "ca-app-pub-3940256099942544~3347511713"
+    def BANNER_ID    = "ca-app-pub-3940256099942544/9214589741"
+    def INTER_ID     = "ca-app-pub-3940256099942544/1033173712"
+    def PRIVACY_URL  = "https://yuriilosiev-png.github.io/dohodly/privacy-policy.html"
+
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.main
+            signingConfig signingConfigs.release
+            manifestPlaceholders = [admobAppId: ADMOB_APP_ID]
+            buildConfigField "String", "BANNER_ID", "\"${BANNER_ID}\""
+            buildConfigField "String", "INTER_ID", "\"${INTER_ID}\""
+            buildConfigField "String", "PRIVACY_URL", "\"${PRIVACY_URL}\""
+        }
+        debug {
+            // Отладочная сборка ставится рядом с боевой и не мешает ей; реклама только тестовая
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+            minifyEnabled false
+            manifestPlaceholders = [admobAppId: "ca-app-pub-3940256099942544~3347511713"]
+            buildConfigField "String", "BANNER_ID", "\"ca-app-pub-3940256099942544/9214589741\""
+            buildConfigField "String", "INTER_ID", "\"ca-app-pub-3940256099942544/1033173712\""
+            buildConfigField "String", "PRIVACY_URL", "\"${PRIVACY_URL}\""
         }
     }
 
@@ -53,4 +85,6 @@ dependencies {
     implementation 'androidx.core:core:1.13.1'
     // WebViewAssetLoader: отдаёт index.html из APK по https-адресу, сеть не нужна
     implementation 'androidx.webkit:webkit:1.12.1'
+    // Реклама AdMob и окно согласия (UMP) для пользователей из ЕС/Великобритании/Швейцарии
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
 }
