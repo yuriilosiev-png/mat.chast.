@@ -113,7 +113,8 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
 .earn{position:relative;overflow:hidden}
 .earn .t{color:#c2cdf5;font-size:16px}
 .earn .big{font-size:40px;font-weight:800;margin:6px 0 12px;line-height:1.05;position:relative;z-index:1}
-.earn .art{position:absolute;right:-4px;top:34px;width:128px;pointer-events:none}
+.earn .art{position:absolute;right:0;top:6px;width:120px;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+.earn .t,.earn .mini,.earn .avg{position:relative;z-index:1}
 .mini{display:grid;grid-template-columns:1fr 1px 1fr;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(10,20,70,.45);border:1px solid rgba(110,150,255,.35);align-items:center}
 .mini .div{height:52px;background:rgba(150,170,255,.4)}
 .mini .c{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -124,7 +125,8 @@ main{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top))
 .avg img.i{width:40px;height:40px;object-fit:contain}
 .avg .t{font-size:14px;color:#c2cdf5}
 .avg b{font-size:24px;font-weight:800;display:block}
-.avg img.tr{position:absolute;right:-6px;bottom:-8px;width:90px;opacity:.9}
+.avg img.tr{position:absolute;right:-6px;bottom:-8px;width:90px;opacity:.55;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);mask-image:radial-gradient(closest-side,#000 45%,transparent 100%)}
+.avg>div{position:relative;z-index:1}
 .hbar{margin:12px 0 4px;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:end}
 .hbar .ci{width:34px;height:34px;object-fit:contain;margin-bottom:4px}
 .bar-top{display:flex;justify-content:space-between;gap:6px;font-size:15px;align-items:baseline}
@@ -546,7 +548,7 @@ function updateRest(){
   const s=sums(), bad=s.rest<-0.004;
   $('restRow').classList.toggle('bad',bad);
   $('restRow').querySelector('.sp').textContent=bad?t('over'):t('rest');
-  $('restVal').textContent=NF.format(Math.abs(s.rest))+' '+curLabel()+' · '+r2(Math.abs(100-s.sp))+'%';
+  $('restVal').textContent=NF.format(Math.abs(s.rest))+' '+curLabel()+' · '+(IN.total>0?r2(Math.abs(100-s.sp)):0)+'%';
   $('saveBtn').disabled=!(IN.total>0)||bad;
 }
 function renderSummary(){
